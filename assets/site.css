@@ -597,6 +597,8 @@ body[data-page="home"] .h-row b{font-weight:800}
 body[data-page="home"] .h-w-in{color:var(--in-text)}
 body[data-page="home"] .h-w-out{color:var(--out-text)}
 body[data-page="home"] .h-when{margin-left:auto;font-size:14.5px;color:var(--muted);white-space:nowrap}
+body[data-page="home"] .h-res{display:block;font-size:13px;font-weight:700;line-height:1.2}
+body[data-page="home"] .h-row:has(.h-res){padding:5px 0}
 body[data-page="home"] .h-near{margin-top:18px}
 body[data-page="home"] .h-ntiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
 body[data-page="home"] .h-ntile{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;column-gap:7px;min-height:62px;padding:8px 10px;border-radius:14px;background:#fff;color:var(--ink);text-decoration:none}
@@ -608,7 +610,12 @@ body[data-page="home"] .h-ntile small{grid-column:1/-1;margin-top:1px;font-size:
 
 /* #honest */
 body[data-page="home"] .h-sent{margin-top:12px;font-size:19px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
-body[data-page="home"] .h-year{margin-top:6px;font-size:15px}
+body[data-page="home"] .h-yrs{width:100%;max-width:420px;margin-top:10px;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+body[data-page="home"] .h-yrs th,body[data-page="home"] .h-yrs td{padding:5px 8px 5px 0;text-align:right;border-top:1px solid rgba(23,20,43,.08);white-space:nowrap}
+body[data-page="home"] .h-yrs thead th{border-top:0;font-size:12.5px;font-weight:700;color:var(--muted)}
+body[data-page="home"] .h-yrs th:first-child{text-align:left;font-weight:700}
+body[data-page="home"] .h-yrs td{font-weight:700}
+body[data-page="home"] .h-note{margin-top:12px;font-size:14px;line-height:1.45;color:var(--muted)}
 body[data-page="home"] .h-links{margin-top:6px}
 
 /* #how */
@@ -645,7 +652,7 @@ body[data-page="home"] .foot{border-top:1px solid rgba(23,20,43,.08)}
   body[data-page="home"] .h-near{margin-top:0}
   body[data-page="home"] .h-honest{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:56px;align-items:center}
   body[data-page="home"] .h-sent{margin-top:0;font-size:26px}
-  body[data-page="home"] .h-year{margin-top:10px;font-size:16px}
+  body[data-page="home"] .h-yrs{margin-top:14px;font-size:15px}
   body[data-page="home"] .h-how{grid-template-columns:440px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:56px;row-gap:6px}
   body[data-page="home"] .h-how .h2{grid-column:2;grid-row:1;align-self:end}
   body[data-page="home"] .h-pic{grid-column:1;grid-row:1/3}
