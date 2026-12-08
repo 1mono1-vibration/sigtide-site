@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open crypto signals today — 1 open long cross | SigTide</title>
-<meta name="description" content="1 open crypto long signals from the daily SMA 10/44 scan, ranked by reward-to-risk from today's price. 1 with room left to target 1. Free, updated daily, educational only.">
+<meta name="description" content="1 open crypto long signals from the daily SMA 10/44 scan, ranked by reward-to-risk from the last close. 1 with room left to target 1. Free, updated daily, educational only.">
 <link rel="canonical" href="https://sigtide.com/signals/">
 <meta property="og:title" content="Open crypto signals today — 1 open long cross">
-<meta property="og:description" content="1 open crypto long signals from the daily SMA 10/44 scan, ranked by reward-to-risk from today's price. 1 with room left to target 1. Free, updated daily, educational only.">
+<meta property="og:description" content="1 open crypto long signals from the daily SMA 10/44 scan, ranked by reward-to-risk from the last close. 1 with room left to target 1. Free, updated daily, educational only.">
 <meta property="og:url" content="https://sigtide.com/signals/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sigtide.com/logo.png">
@@ -17,7 +17,7 @@
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Open crypto signals today \u2014 1 open long cross",
-  "description": "1 open crypto long signals from the daily SMA 10/44 scan, ranked by reward-to-risk from today's price. 1 with room left to target 1. Free, updated daily, educational only.",
+  "description": "1 open crypto long signals from the daily SMA 10/44 scan, ranked by reward-to-risk from the last close. 1 with room left to target 1. Free, updated daily, educational only.",
   "url": "https://sigtide.com/signals/",
   "isPartOf": {
     "@type": "WebSite",
@@ -95,6 +95,9 @@
   .rr small{display:block; font-family:-apple-system,system-ui,sans-serif; font-size:10.5px;
     font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:0.07em;}
   .blurb{font-size:13.5px; color:var(--text-2); margin:2px 0 12px;}
+  .blurb.check{color:var(--muted);}
+  .sig.closed .chartbox,.sig.closed .rail{opacity:.45;}
+  .sig.closed .here{display:none;}
   .chartbox{border:1px solid var(--border); border-radius:10px; overflow:hidden;
     background:#07091e; padding:6px 4px;}
 
@@ -135,7 +138,7 @@
     <span class="badge"><span class="live-dot"></span>Daily timeframe &middot; updated with every scan</span>
     <h1>Open signals as of the last close</h1>
     <div class="answer">1</div>
-    <p class="lede">Every 10/44 long the daily scan has open right now, ranked by how much reward is left from today's price rather than from the entry. 1 of 1 still have real room; 0 have already made most of the move.</p>
+    <p class="lede">Every 10/44 long the daily scan had open at the last close, ranked by how much reward was left from that price rather than from the entry. <span id="room">1 of 1 still has real room; 0 have already made most of the move.</span></p>
   </div>
 
   <div class="warn"><b>Bitcoin is in risk-off, so the method gives no signal.</b> Before 2023 this kind of signal only showed an edge while Bitcoin's 50-day average was above its 200-day; since 2023 it hasn't shown one after costs in either regime. Everything below is a mechanical watch-list, published for the record and for study &mdash; not a recommendation. <a href="/flip/">The flip page</a> tracks the regime.</div>
@@ -143,18 +146,18 @@
   <div class="grid3">
     <div class="card">
       <h3>Room left to target 1</h3>
-      <div class="bignum" style="color:var(--green-2);">1 <small>of 1</small></div>
-      <div class="cap">At least 1R of room left between today's price and the first target.</div>
+      <div class="bignum" style="color:var(--green-2);"><span id="n-room">1</span> <small>of 1</small></div>
+      <div class="cap">At least 1R of room left between the last close and the first target.</div>
     </div>
     <div class="card">
       <h3>Already extended</h3>
-      <div class="bignum" style="color:var(--amber);">0</div>
+      <div class="bignum" style="color:var(--amber);"><span id="n-ext">0</span></div>
       <div class="cap">The move mostly happened: little room left to target 1 and a long way back to the stop.</div>
     </div>
     <div class="card">
       <h3>Best reward-to-risk</h3>
-      <div class="bignum">ALGO <small>10.19</small></div>
-      <div class="cap">Most upside per unit of risk, measured from today's price &mdash; not from the entry.</div>
+      <div class="bignum" id="best">ALGO <small>10.19</small></div>
+      <div class="cap">Most upside per unit of risk, measured from the last close &mdash; not from the entry.</div>
     </div>
   </div>
 
@@ -162,35 +165,36 @@
     <h2 class="sec-h">How to read this page</h2>
     <div class="prose">
       <p>A signal fires when a coin's <b>10-day average price crosses back above its 44-day average</b> &mdash; a slow, mechanical trend filter, measured on the daily close with no peeking at future bars. It stays on this page until price reaches the target or falls through the stop.</p>
-      <p>The number that matters is <b>reward-to-risk from here</b>. Every signal looks good at its entry; what counts is how much room is left <em>today</em>. A signal that already ran most of the way to its target has little upside and a much wider fall back to the stop, so it scores low even though it is winning. That is the honest version of the number, and it is why some green trades rank below flat ones.</p>
+      <p>The number that matters is <b>reward-to-risk at the close</b>. Every signal looks good at its entry; what counts is how much room is left <em>now</em>. It is measured at the last daily close; between closes the page checks the price on Binance and marks a trade that touched its stop or first target. A signal that already ran most of the way to its target has little upside and a much wider fall back to the stop, so it scores low even though it is winning. That is the honest version of the number, and it is why some green trades rank below flat ones.</p>
       <p>Levels are mechanical: the stop sits 1.5&times; the coin's recent daily range below the entry, and the two targets are 2&times; and 3&times; that same distance above it. Nothing here is discretionary, and nothing here is a recommendation.</p>
     </div>
   </section>
 
   <section>
-    <h2 class="sec-h">1 open longs &middot; ranked by room left</h2>
+    <h2 class="sec-h">1 open long &middot; ranked by room left</h2>
     
-  <article class="sig" id="algo">
+  <article class="sig" id="algo" data-sym="ALGO" data-from="1796688000000" data-stop="0.1063833495926518" data-t1="0.1580333008146964" data-rr="10.1878">
     <div class="sig-head">
       <div>
         <span class="sym">ALGO</span>
         <span class="pill" style="background:rgba(0,0,0,.25);color:#10d9a0;border-color:#10d9a0">Cheaper than the signal</span>
       </div>
-      <div class="rr"><span style="color:#10d9a0">10.19</span><small>reward-to-risk from here</small></div>
+      <div class="rr"><span style="color:#10d9a0">10.19</span><small>reward-to-risk at the close</small></div>
     </div>
-    <p class="blurb">Price has drifted back under the signal close. Same stop, same target, lower than the signal close &mdash; unless the trend has actually broken.</p>
+    <p class="blurb verdict">Price has drifted back under the signal close. Same stop, same target, lower than the signal close &mdash; unless the trend has actually broken.</p>
+    <p class="blurb check">Levels from the December 7 close. Not checked against the price since then.</p>
     <p class="blurb" style="opacity:.75">Rule quality &mdash; 10/44 on this coin, last 365 days: 6 closed trades, 33% won, profit factor 0.36, -29.9% net of costs. Information only.</p>
     <div class="chartbox"><svg viewBox="0 0 640 210" width="100%" style="display:block;height:auto" role="img" aria-label="ALGO daily price with entry, stop and targets"><rect x="8" y="14.9" width="536" height="84.7" fill="#0d2036"/><rect x="8" y="99.6" width="536" height="28.2" fill="#241432"/><line x1="8.0" y1="164.9" x2="8.0" y2="168.8" stroke="#1f7a63" stroke-width="1.2"/><line x1="12.5" y1="165.7" x2="12.5" y2="172.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="17.0" y1="168.4" x2="17.0" y2="173.9" stroke="#8f4a6b" stroke-width="1.2"/><line x1="21.5" y1="170.2" x2="21.5" y2="174.6" stroke="#8f4a6b" stroke-width="1.2"/><line x1="26.0" y1="169.7" x2="26.0" y2="174.1" stroke="#1f7a63" stroke-width="1.2"/><line x1="30.5" y1="170.7" x2="30.5" y2="173.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="35.0" y1="171.5" x2="35.0" y2="175.4" stroke="#8f4a6b" stroke-width="1.2"/><line x1="39.5" y1="171.0" x2="39.5" y2="174.1" stroke="#1f7a63" stroke-width="1.2"/><line x1="44.0" y1="173.0" x2="44.0" y2="176.6" stroke="#8f4a6b" stroke-width="1.2"/><line x1="48.5" y1="166.2" x2="48.5" y2="175.1" stroke="#1f7a63" stroke-width="1.2"/><line x1="53.0" y1="157.2" x2="53.0" y2="167.9" stroke="#1f7a63" stroke-width="1.2"/><line x1="57.5" y1="142.1" x2="57.5" y2="159.0" stroke="#1f7a63" stroke-width="1.2"/><line x1="62.1" y1="130.1" x2="62.1" y2="152.6" stroke="#8f4a6b" stroke-width="1.2"/><line x1="66.6" y1="146.5" x2="66.6" y2="158.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="71.1" y1="147.2" x2="71.1" y2="153.3" stroke="#8f4a6b" stroke-width="1.2"/><line x1="75.6" y1="146.0" x2="75.6" y2="158.2" stroke="#8f4a6b" stroke-width="1.2"/><line x1="80.1" y1="152.9" x2="80.1" y2="159.8" stroke="#1f7a63" stroke-width="1.2"/><line x1="84.6" y1="150.3" x2="84.6" y2="156.5" stroke="#1f7a63" stroke-width="1.2"/><line x1="89.1" y1="151.0" x2="89.1" y2="162.3" stroke="#8f4a6b" stroke-width="1.2"/><line x1="93.6" y1="157.7" x2="93.6" y2="162.1" stroke="#1f7a63" stroke-width="1.2"/><line x1="98.1" y1="156.5" x2="98.1" y2="165.2" stroke="#8f4a6b" stroke-width="1.2"/><line x1="102.6" y1="160.5" x2="102.6" y2="165.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="107.1" y1="152.6" x2="107.1" y2="162.1" stroke="#1f7a63" stroke-width="1.2"/><line x1="111.6" y1="149.2" x2="111.6" y2="159.8" stroke="#1f7a63" stroke-width="1.2"/><line x1="116.1" y1="146.0" x2="116.1" y2="152.4" stroke="#1f7a63" stroke-width="1.2"/><line x1="120.6" y1="146.7" x2="120.6" y2="155.4" stroke="#8f4a6b" stroke-width="1.2"/><line x1="125.1" y1="141.8" x2="125.1" y2="154.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="129.6" y1="143.7" x2="129.6" y2="148.8" stroke="#1f7a63" stroke-width="1.2"/><line x1="134.1" y1="141.9" x2="134.1" y2="150.1" stroke="#1f7a63" stroke-width="1.2"/><line x1="138.6" y1="133.1" x2="138.6" y2="145.6" stroke="#1f7a63" stroke-width="1.2"/><line x1="143.1" y1="134.1" x2="143.1" y2="143.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="147.6" y1="136.5" x2="147.6" y2="152.9" stroke="#8f4a6b" stroke-width="1.2"/><line x1="152.1" y1="146.5" x2="152.1" y2="158.5" stroke="#1f7a63" stroke-width="1.2"/><line x1="156.6" y1="146.4" x2="156.6" y2="151.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="161.1" y1="136.7" x2="161.1" y2="152.3" stroke="#1f7a63" stroke-width="1.2"/><line x1="165.6" y1="140.0" x2="165.6" y2="148.3" stroke="#1f7a63" stroke-width="1.2"/><line x1="170.2" y1="141.1" x2="170.2" y2="158.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="174.7" y1="155.1" x2="174.7" y2="162.9" stroke="#1f7a63" stroke-width="1.2"/><line x1="179.2" y1="151.3" x2="179.2" y2="158.0" stroke="#1f7a63" stroke-width="1.2"/><line x1="183.7" y1="140.1" x2="183.7" y2="154.9" stroke="#1f7a63" stroke-width="1.2"/><line x1="188.2" y1="129.1" x2="188.2" y2="145.6" stroke="#1f7a63" stroke-width="1.2"/><line x1="192.7" y1="114.1" x2="192.7" y2="137.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="197.2" y1="109.1" x2="197.2" y2="126.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="201.7" y1="116.2" x2="201.7" y2="125.5" stroke="#8f4a6b" stroke-width="1.2"/><line x1="206.2" y1="114.1" x2="206.2" y2="132.9" stroke="#8f4a6b" stroke-width="1.2"/><line x1="210.7" y1="114.5" x2="210.7" y2="133.4" stroke="#1f7a63" stroke-width="1.2"/><line x1="215.2" y1="108.0" x2="215.2" y2="120.0" stroke="#1f7a63" stroke-width="1.2"/><line x1="219.7" y1="101.4" x2="219.7" y2="114.5" stroke="#1f7a63" stroke-width="1.2"/><line x1="224.2" y1="104.7" x2="224.2" y2="116.0" stroke="#1f7a63" stroke-width="1.2"/><line x1="228.7" y1="72.7" x2="228.7" y2="113.9" stroke="#1f7a63" stroke-width="1.2"/><line x1="233.2" y1="71.9" x2="233.2" y2="99.3" stroke="#8f4a6b" stroke-width="1.2"/><line x1="237.7" y1="91.7" x2="237.7" y2="101.6" stroke="#8f4a6b" stroke-width="1.2"/><line x1="242.2" y1="87.8" x2="242.2" y2="102.6" stroke="#8f4a6b" stroke-width="1.2"/><line x1="246.7" y1="83.0" x2="246.7" y2="102.1" stroke="#1f7a63" stroke-width="1.2"/><line x1="251.2" y1="84.0" x2="251.2" y2="97.5" stroke="#1f7a63" stroke-width="1.2"/><line x1="255.7" y1="82.2" x2="255.7" y2="93.7" stroke="#1f7a63" stroke-width="1.2"/><line x1="260.2" y1="84.7" x2="260.2" y2="96.3" stroke="#8f4a6b" stroke-width="1.2"/><line x1="264.7" y1="90.8" x2="264.7" y2="100.4" stroke="#8f4a6b" stroke-width="1.2"/><line x1="269.2" y1="98.3" x2="269.2" y2="113.2" stroke="#8f4a6b" stroke-width="1.2"/><line x1="273.7" y1="67.0" x2="273.7" y2="113.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="278.3" y1="104.0" x2="278.3" y2="122.3" stroke="#8f4a6b" stroke-width="1.2"/><line x1="282.8" y1="103.9" x2="282.8" y2="116.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="287.3" y1="89.4" x2="287.3" y2="111.8" stroke="#1f7a63" stroke-width="1.2"/><line x1="291.8" y1="83.0" x2="291.8" y2="108.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="296.3" y1="101.7" x2="296.3" y2="113.1" stroke="#1f7a63" stroke-width="1.2"/><line x1="300.8" y1="100.3" x2="300.8" y2="114.4" stroke="#8f4a6b" stroke-width="1.2"/><line x1="305.3" y1="107.2" x2="305.3" y2="126.4" stroke="#1f7a63" stroke-width="1.2"/><line x1="309.8" y1="101.9" x2="309.8" y2="114.7" stroke="#8f4a6b" stroke-width="1.2"/><line x1="314.3" y1="111.1" x2="314.3" y2="123.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="318.8" y1="116.8" x2="318.8" y2="128.8" stroke="#8f4a6b" stroke-width="1.2"/><line x1="323.3" y1="117.0" x2="323.3" y2="125.4" stroke="#8f4a6b" stroke-width="1.2"/><line x1="327.8" y1="114.5" x2="327.8" y2="123.7" stroke="#1f7a63" stroke-width="1.2"/><line x1="332.3" y1="110.8" x2="332.3" y2="119.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="336.8" y1="115.0" x2="336.8" y2="128.5" stroke="#8f4a6b" stroke-width="1.2"/><line x1="341.3" y1="122.9" x2="341.3" y2="131.3" stroke="#8f4a6b" stroke-width="1.2"/><line x1="345.8" y1="126.8" x2="345.8" y2="137.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="350.3" y1="127.3" x2="350.3" y2="135.9" stroke="#1f7a63" stroke-width="1.2"/><line x1="354.8" y1="128.8" x2="354.8" y2="133.7" stroke="#1f7a63" stroke-width="1.2"/><line x1="359.3" y1="127.8" x2="359.3" y2="135.2" stroke="#8f4a6b" stroke-width="1.2"/><line x1="363.8" y1="128.5" x2="363.8" y2="137.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="368.3" y1="131.1" x2="368.3" y2="151.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="372.8" y1="144.4" x2="372.8" y2="155.7" stroke="#1f7a63" stroke-width="1.2"/><line x1="377.3" y1="143.6" x2="377.3" y2="147.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="381.8" y1="145.4" x2="381.8" y2="150.3" stroke="#8f4a6b" stroke-width="1.2"/><line x1="386.4" y1="146.7" x2="386.4" y2="154.6" stroke="#8f4a6b" stroke-width="1.2"/><line x1="390.9" y1="146.0" x2="390.9" y2="153.9" stroke="#1f7a63" stroke-width="1.2"/><line x1="395.4" y1="136.9" x2="395.4" y2="154.9" stroke="#1f7a63" stroke-width="1.2"/><line x1="399.9" y1="135.7" x2="399.9" y2="152.8" stroke="#8f4a6b" stroke-width="1.2"/><line x1="404.4" y1="140.5" x2="404.4" y2="152.0" stroke="#1f7a63" stroke-width="1.2"/><line x1="408.9" y1="142.8" x2="408.9" y2="149.3" stroke="#1f7a63" stroke-width="1.2"/><line x1="413.4" y1="144.1" x2="413.4" y2="156.5" stroke="#8f4a6b" stroke-width="1.2"/><line x1="417.9" y1="145.4" x2="417.9" y2="156.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="422.4" y1="148.7" x2="422.4" y2="158.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="426.9" y1="151.1" x2="426.9" y2="157.9" stroke="#8f4a6b" stroke-width="1.2"/><line x1="431.4" y1="154.9" x2="431.4" y2="162.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="435.9" y1="155.9" x2="435.9" y2="164.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="440.4" y1="162.1" x2="440.4" y2="179.7" stroke="#8f4a6b" stroke-width="1.2"/><line x1="444.9" y1="170.0" x2="444.9" y2="178.4" stroke="#1f7a63" stroke-width="1.2"/><line x1="449.4" y1="169.5" x2="449.4" y2="174.6" stroke="#8f4a6b" stroke-width="1.2"/><line x1="453.9" y1="169.7" x2="453.9" y2="175.6" stroke="#1f7a63" stroke-width="1.2"/><line x1="458.4" y1="170.7" x2="458.4" y2="177.2" stroke="#8f4a6b" stroke-width="1.2"/><line x1="462.9" y1="172.6" x2="462.9" y2="178.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="467.4" y1="175.4" x2="467.4" y2="185.6" stroke="#8f4a6b" stroke-width="1.2"/><line x1="471.9" y1="178.2" x2="471.9" y2="188.9" stroke="#1f7a63" stroke-width="1.2"/><line x1="476.4" y1="178.2" x2="476.4" y2="182.5" stroke="#1f7a63" stroke-width="1.2"/><line x1="480.9" y1="158.2" x2="480.9" y2="180.0" stroke="#1f7a63" stroke-width="1.2"/><line x1="485.4" y1="167.2" x2="485.4" y2="174.4" stroke="#8f4a6b" stroke-width="1.2"/><line x1="489.9" y1="172.0" x2="489.9" y2="179.7" stroke="#8f4a6b" stroke-width="1.2"/><line x1="494.5" y1="167.9" x2="494.5" y2="174.4" stroke="#1f7a63" stroke-width="1.2"/><line x1="499.0" y1="164.7" x2="499.0" y2="172.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="503.5" y1="168.5" x2="503.5" y2="176.4" stroke="#8f4a6b" stroke-width="1.2"/><line x1="508.0" y1="170.5" x2="508.0" y2="178.2" stroke="#1f7a63" stroke-width="1.2"/><line x1="512.5" y1="171.6" x2="512.5" y2="177.4" stroke="#1f7a63" stroke-width="1.2"/><line x1="517.0" y1="167.0" x2="517.0" y2="172.8" stroke="#1f7a63" stroke-width="1.2"/><line x1="521.5" y1="168.4" x2="521.5" y2="173.0" stroke="#8f4a6b" stroke-width="1.2"/><line x1="526.0" y1="120.5" x2="526.0" y2="174.3" stroke="#1f7a63" stroke-width="1.2"/><line x1="530.5" y1="122.7" x2="530.5" y2="157.5" stroke="#1f7a63" stroke-width="1.2"/><line x1="535.0" y1="79.1" x2="535.0" y2="147.7" stroke="#1f7a63" stroke-width="1.2"/><line x1="539.5" y1="71.9" x2="539.5" y2="111.1" stroke="#8f4a6b" stroke-width="1.2"/><line x1="544.0" y1="94.0" x2="544.0" y2="121.4" stroke="#8f4a6b" stroke-width="1.2"/><path d="M8.0,167.2 L12.5,169.5 L17.0,172.6 L21.5,173.3 L26.0,171.6 L30.5,172.0 L35.0,173.8 L39.5,173.6 L44.0,174.4 L48.5,167.7 L53.0,157.2 L57.5,142.6 L62.1,150.8 L66.6,148.2 L71.1,151.8 L75.6,156.2 L80.1,154.4 L84.6,152.8 L89.1,159.5 L93.6,158.3 L98.1,163.6 L102.6,162.0 L107.1,157.9 L111.6,149.3 L116.1,149.3 L120.6,153.9 L125.1,147.4 L129.6,143.7 L134.1,142.6 L138.6,137.0 L143.1,140.1 L147.6,152.6 L152.1,149.0 L156.6,150.3 L161.1,147.0 L165.6,144.7 L170.2,156.5 L174.7,156.5 L179.2,153.9 L183.7,141.8 L188.2,130.0 L192.7,123.9 L197.2,117.8 L201.7,118.5 L206.2,131.3 L210.7,116.7 L215.2,111.4 L219.7,108.5 L224.2,106.3 L228.7,79.3 L233.2,96.3 L237.7,99.1 L242.2,101.3 L246.7,93.7 L251.2,87.0 L255.7,84.8 L260.2,93.1 L264.7,99.8 L269.2,107.5 L273.7,109.8 L278.3,114.4 L282.8,108.8 L287.3,95.2 L291.8,106.7 L296.3,106.5 L300.8,113.2 L305.3,107.3 L309.8,112.7 L314.3,118.6 L318.8,120.0 L323.3,121.9 L327.8,115.5 L332.3,116.5 L336.8,127.0 L341.3,128.3 L345.8,131.0 L350.3,130.3 L354.8,129.0 L359.3,132.6 L363.8,131.6 L368.3,149.3 L372.8,145.7 L377.3,146.0 L381.8,148.0 L386.4,152.1 L390.9,149.5 L395.4,140.0 L399.9,151.8 L404.4,145.7 L408.9,145.7 L413.4,153.3 L417.9,150.6 L422.4,154.2 L426.9,155.9 L431.4,158.3 L435.9,162.5 L440.4,175.1 L444.9,171.0 L449.4,171.8 L453.9,170.7 L458.4,175.1 L462.9,176.7 L467.4,182.1 L471.9,179.5 L476.4,178.5 L480.9,168.7 L485.4,173.0 L489.9,173.9 L494.5,167.9 L499.0,169.0 L503.5,174.8 L508.0,173.4 L512.5,172.5 L517.0,170.8 L521.5,172.0 L526.0,148.2 L530.5,129.1 L535.0,87.5 L539.5,99.6 L544.0,120.3" fill="none" stroke="#ecedfd" stroke-width="1.8"/><line x1="8" y1="14.9" x2="544" y2="14.9" stroke="#10d9a0" stroke-width="1.3" stroke-dasharray="3 3"/><text x="551" y="18.9" fill="#10d9a0" font-size="11" font-family="ui-monospace,monospace">T2 0.1752</text><line x1="8" y1="43.1" x2="544" y2="43.1" stroke="#10d9a0" stroke-width="1.3" stroke-dasharray="6 4"/><text x="551" y="47.1" fill="#10d9a0" font-size="11" font-family="ui-monospace,monospace">T1 0.1580</text><line x1="8" y1="99.6" x2="544" y2="99.6" stroke="#60a5fa" stroke-width="2"/><text x="551" y="103.6" fill="#60a5fa" font-size="11" font-family="ui-monospace,monospace">entry 0.1236</text><line x1="8" y1="127.9" x2="544" y2="127.9" stroke="#f472b6" stroke-width="1.3" stroke-dasharray="6 4"/><text x="551" y="131.9" fill="#f472b6" font-size="11" font-family="ui-monospace,monospace">stop 0.1064</text><circle cx="544.0" cy="120.3" r="3.4" fill="#ecedfd"/><circle cx="539.5" cy="99.6" r="4.5" fill="none" stroke="#60a5fa" stroke-width="1.8"/></svg></div>
     <div class="rail"><div class="track"><div class="fill" style="width:6.7%;background:#f472b6"></div><div class="tick" style="left:25.0%;background:#60a5fa"></div><div class="tick" style="left:75.0%;background:#10d9a0"></div><div class="dot" style="left:6.7%;background:#f472b6"></div></div><div class="rlab"><span>stop</span><span>entry</span><span>T1</span><span>T2</span></div></div>
     <div class="facts">
       <div><span>Signal fired</span><b>2026-12-06</b></div>
-      <div><span>Since then</span><b style="color:#f472b6">-10.2%</b></div>
-      <div><span>Price now</span><b>0.1110</b></div>
+      <div class="here"><span>Move to the close</span><b style="color:#f472b6">-10.2%</b></div>
+      <div><span>Last close</span><b>0.1110</b></div>
       <div><span>Entry was</span><b>0.1236</b></div>
       <div><span>Stop</span><b style="color:#f472b6">0.1064</b></div>
-      <div><span>Risk from here</span><b>4.2%</b></div>
+      <div class="here"><span>Risk from the close</span><b>4.2%</b></div>
       <div><span>T1 &middot; 2R</span><b style="color:#10d9a0">0.1580</b></div>
-      <div><span>Upside to T1</span><b>+42.4%</b></div>
+      <div class="here"><span>Upside to T1</span><b>+42.4%</b></div>
     </div>
   </article>
   </section>
@@ -207,6 +211,51 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.sig[data-from]'));
+  var total=document.querySelectorAll('.sig').length;
+  if(!cards.length||cards.length!==total||!window.fetch)return;
+  function price(x){return x>=1000?Math.round(x).toLocaleString('en-US'):x>=1?x.toFixed(2):x>=0.01?x.toFixed(4):x.toFixed(8).replace(/0+$/,'');}
+  function day(ms){return new Date(ms).toLocaleDateString('en-US',{month:'long',day:'numeric',timeZone:'UTC'});}
+  function close(c,hit,ms){
+    var stop=hit==='stop',col=stop?'#f472b6':'#10d9a0',pill=c.querySelector('.pill'),rr=c.querySelector('.rr span');
+    c.setAttribute('data-hit',hit);c.classList.add('closed');
+    pill.textContent=stop?'Stop hit':'Target 1 reached';pill.style.color=pill.style.borderColor=col;
+    rr.textContent='\u2014';rr.style.color='#8088c0';
+    c.querySelector('.verdict').textContent=(stop?'Price touched the stop at '+price(+c.dataset.stop):'Price reached target 1 at '+price(+c.dataset.t1))+
+      ' on '+day(ms)+' (UTC). This trade is closed at '+(stop?'\u22121R':'+2R')+' and leaves the list at the next daily update.';
+  }
+  function check(c){
+    if(c.hasAttribute('data-hit'))return Promise.resolve();
+    var stop=+c.dataset.stop,t1=+c.dataset.t1;
+    return fetch('https://data-api.binance.vision/api/v3/klines?symbol='+encodeURIComponent(c.dataset.sym)+'USDT&interval=1d&limit=1000&startTime='+c.dataset.from)
+      .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(k){
+        if(!k.length)return;
+        for(var i=0;i<k.length;i++){
+          if(+k[i][3]<=stop){close(c,'stop',k[i][0]);break;}
+          if(+k[i][2]>=t1){close(c,'target',k[i][0]);break;}
+        }
+        c.querySelector('.check').textContent='Price '+price(+k[k.length-1][4])+' at '+
+          new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC.'+
+          (c.hasAttribute('data-hit')?'':' Stop and target 1 not touched since the last close.');
+      }).catch(function(){});
+  }
+  function totals(){
+    var open=cards.filter(function(c){return !c.hasAttribute('data-hit');}),gone=cards.filter(function(c){return c.hasAttribute('data-hit');});
+    if(!gone.length)return;
+    var room=open.filter(function(c){return +c.dataset.rr>=1;}),best=open.slice().sort(function(a,b){return b.dataset.rr-a.dataset.rr;})[0];
+    document.getElementById('n-room').textContent=room.length;
+    document.getElementById('n-ext').textContent=open.length-room.length;
+    document.getElementById('best').innerHTML=best?best.dataset.sym+' <small>'+(+best.dataset.rr).toFixed(2)+'</small>':'None';
+    document.getElementById('room').textContent='Since that close, '+gone.map(function(c){
+      return c.dataset.sym+(c.getAttribute('data-hit')==='stop'?' hit its stop':' reached target 1');}).join(', ')+'. '+
+      room.length+' of '+total+' still '+(room.length===1?'has':'have')+' real room.';
+  }
+  function run(){Promise.all(cards.map(check)).then(totals);}
+  run();setInterval(run,300000);
+})();
+</script>
 <!-- sigtide:analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "42f28562915645ab9f6fd61e6a1b6806"}'></script><!-- /sigtide:analytics -->
 </body>
 </html>
