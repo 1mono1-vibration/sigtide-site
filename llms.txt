@@ -2,7 +2,7 @@
 
 > One simple rule, checked every day on 49 large crypto coins (no stablecoins or wrapped tokens): a coin is IN while its 10-day average price is above its 44-day average, and OUT (in cash) when it is below. The site shows what that rule did next to just holding Bitcoin and the average coin, each with its worst fall. Free, updated every day. Not financial advice.
 
-SigTide publishes the rule's state for every coin, the past results after costs, a live practice test with no real money (started 2026-10-08), and every test it ran, including the ones that failed. Since 2023 Bitcoin alone made more than the rule; the rule's case is the smaller fall.
+SigTide publishes the rule's state for every coin, the past results after costs, a live practice test with no real money (started 2026-10-08), and every test it ran, including the ones that failed. Since Jan 2023, $100 in the rule on the 28 coins with prices then became $311 (worst fall −33%); Bitcoin, just held, $284 (−65%); the same 28 coins, bought once and held, $228 (−60%). The rule made more and fell less. Past test, not real money, after costs. Prices to the Dec 11, 2026 close. Rebuilt Dec 12, 05:32 UTC.
 
 ## Core pages
 
@@ -10,6 +10,7 @@ SigTide publishes the rule's state for every coin, the past results after costs,
 - [All 49 coins](https://sigtide.com/board/): every coin IN or OUT today, what switched, and the coins closest to a switch.
 - [Our record](https://sigtide.com/record/): the practice test next to Bitcoin and the average coin, the long view since 2023, and every test we ran with its verdict.
 - [Coin pages](https://sigtide.com/coins/btc/): one page per coin (for example /coins/btc/, /coins/pepe/): the answer, the chart, the $100 past test and the coin's last switches.
+- [Method and sources](https://sigtide.com/method/): where each coin's prices come from, when the site rebuilds, the cost per switch, and what makes past results look better.
 - [Is crypto risk-on or risk-off today?](https://sigtide.com/flip/): Bitcoin's 50-day vs 200-day average, as market context.
 - [Crypto RSI heatmap today](https://sigtide.com/rsi/): average RSI(14) across the 49 coins.
 
@@ -19,4 +20,5 @@ SigTide publishes the rule's state for every coin, the past results after costs,
 
 ## Methodology and honesty
 
+- [Method and sources](https://sigtide.com/method/): data sources per coin, rebuild time, costs, known biases and a glossary.
 - [Negative results: no tradeable long edge in crypto risk-off](https://sigtide.com/research/no-edge-in-risk-off/): strategies tested and rejected, not just the ones that worked.

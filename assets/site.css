@@ -276,6 +276,7 @@ details[open]>summary .qa-ic{transform:rotate(45deg)}
 #avg:focus-visible~.toggle{outline:3px solid rgba(108,71,255,.55);outline-offset:2px;border-radius:8px}
 .avg-key{display:none;gap:16px;font-size:13px;font-weight:600;color:var(--muted)}
 #avg:checked~.avg-key{display:flex}
+.src-line{margin-top:10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
 .avg-key span{display:inline-flex;align-items:center;gap:6px}
 .avg-key span::before{content:"";width:18px;height:0;border-top:2.5px solid var(--violet)}
 .avg-key .k44::before{border-top:2.5px dashed #8a85a3}
@@ -819,6 +820,14 @@ body[data-page="record"] .rc-points li::before{content:"";position:absolute;left
 .plain-small{font-size:14px!important;color:var(--muted)}
 .plain .join-card{margin-top:20px}
 @media (min-width:960px){.plain{padding-top:64px;padding-bottom:80px}.plain h1{font-size:40px}}
+.m-tab{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px;line-height:1.45}
+.m-tab th,.m-tab td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}
+.m-tab th[scope=row]{font-weight:700;white-space:nowrap}
+.m-tab thead th{font-size:13px;font-weight:600;color:var(--muted)}
+.plain .more{margin-top:12px}
+.m-words{margin-top:6px}
+.m-words dt{margin-top:12px;font-weight:700}
+.m-words dd{margin:2px 0 0;font-size:16px;line-height:1.5}
 
 /* ===== 50_context.css ===== */
 /* /flip/ (Bitcoin's long trend), /rsi/ (crypto RSI today) and the research note. Same tokens as every page. */
