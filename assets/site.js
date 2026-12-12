@@ -488,4 +488,24 @@ $$('[data-lines]').forEach(box => {
   box.addEventListener('pointerleave', hide);
   box.addEventListener('pointercancel', hide);
 });
+
+/* ---------- report card: a column header sorts by it, high to low first, then low to high. "Coin" restores size order. ---------- */
+const card = $('#report-card');
+if (card) {
+  const body = $('tbody', card);
+  $$('thead button[data-k]', card).forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k, th = b.closest('th');
+    const dir = k === 'rank' ? 1 : (th.getAttribute('aria-sort') === 'descending' ? 1 : -1);
+    $$('thead th', card).forEach(h => h.removeAttribute('aria-sort'));
+    th.setAttribute('aria-sort', dir === 1 ? 'ascending' : 'descending');
+    const num = (tr, key) => tr.dataset[key] === '' ? NaN : Number(tr.dataset[key]);
+    const rows = $$('tr', body);
+    rows.sort((a, c) => {
+      const x = num(a, k), y = num(c, k);
+      if (Number.isNaN(x) || Number.isNaN(y)) return Number.isNaN(x) - Number.isNaN(y) || num(a, 'rank') - num(c, 'rank');
+      return dir * (x - y) || num(a, 'rank') - num(c, 'rank');
+    });
+    rows.forEach(tr => body.appendChild(tr));
+  }));
+}
 })();
