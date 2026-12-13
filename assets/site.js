@@ -209,6 +209,17 @@ document.addEventListener('submit', async e => {
 const menu = $('.menu');
 if (menu) document.addEventListener('pointerdown', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
 
+/* ---------- "/" jumps to the coin search (the key hint in the field says so on desktop) ---------- */
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+  const t = e.target;
+  if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+  const input = $('form.search input');
+  if (!input) return;
+  e.preventDefault();
+  input.focus();
+});
+
 window.SigTide = {ROOT, loadCoins, matchCoins, notOnList, initSearch, answerHTML, goTo};
 })();
 
