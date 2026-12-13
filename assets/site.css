@@ -935,3 +935,21 @@ body[data-page="record"] .rc-note{margin-top:10px}
   .rs-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .note h1{font-size:38px}
 }
+
+/* ===== 60_recap.css ===== */
+/* monthly recaps: /recap/<yyyy-mm>/ and /recap/ (page_recap.py). Layout and table come from 40_plain.css */
+.rp-t th[scope=row]{white-space:normal}
+.rp-t .rp-n{text-align:right;white-space:nowrap;padding-right:0;padding-left:10px}
+.rp-t tbody .rp-n{font-weight:700;font-variant-numeric:tabular-nums}
+.rp-k{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:8px;vertical-align:4px}
+.rp-board{background:var(--violet)}.rp-btc{background:var(--btc)}.rp-basket{background:var(--all49)}
+.rp-sent{font-size:18px!important;line-height:1.35!important;font-weight:800;letter-spacing:-.01em}
+.rp-sw{list-style:none;padding-left:0!important}
+.rp-sw li{padding:10px 0 10px 12px;border-left:3px solid var(--line);margin-top:10px!important}
+.rp-sw a{text-decoration:none;color:var(--ink)}
+.rp-sw a:hover b{text-decoration:underline}
+.rp-list{list-style:none;padding-left:0!important}
+.rp-list li{display:flex;flex-direction:column;gap:2px;padding:12px 0;border-bottom:1px solid var(--line);margin-top:0!important}
+.rp-list span{font-size:15px;color:var(--muted)}
+.rp-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px}
+.rp-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}

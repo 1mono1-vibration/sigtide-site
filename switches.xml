@@ -4,9 +4,9 @@
   <title>SigTide: every IN or OUT switch</title>
   <link>https://sigtide.com/board/</link>
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
-  <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days. Past test, not real money, after costs. Not financial advice.</description>
+  <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 18:56:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 20:14:00 GMT</lastBuildDate>
   <ttl>360</ttl>
   <item>
     <title>JST moved OUT at the Dec 12 close</title>
@@ -28,6 +28,13 @@
     <guid isPermaLink="false">sigtide-switch-ALGO-2026-12-06-in</guid>
     <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
     <description>ALGO moved IN at the Dec 6 close ($0.1236). While OUT since Oct 23, the price moved +16%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>November 2026: the rule −0.6%, Bitcoin −23%, the average coin −25%</title>
+    <link>https://sigtide.com/recap/2026-11/</link>
+    <guid isPermaLink="false">sigtide-recap-2026-11</guid>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    <description>November 2026: the rule −0.6%, Bitcoin −23%, the average coin −25%. The rule lost the least in November. The rule's worst fall was smaller than Bitcoin's. 4 switches in November. Practice test, no real money. Not advice.</description>
   </item>
   <item>
     <title>PEPE moved OUT at the Nov 18 close</title>
