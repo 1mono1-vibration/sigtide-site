@@ -204,6 +204,10 @@ details[open]>summary .qa-ic{transform:rotate(45deg)}
 .f-contact{display:flex;flex-wrap:wrap;column-gap:20px;margin-top:6px}
 .f-contact a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none}
 .f-contact .ic{width:18px;height:18px;color:var(--violet)}
+.f-contact a.f-icon{min-width:44px;justify-content:center;gap:0}
+.f-contact a.f-icon .ic{width:20px;height:20px}
+.bd-follow{margin-top:12px}
+.bd-follow a{color:var(--violet);font-weight:600}
 .f-links a:hover,.f-contact a:hover{text-decoration:underline}
 
 /* wider screens */

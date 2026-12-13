@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>SigTide: every IN or OUT switch</title>
+  <link>https://sigtide.com/board/</link>
+  <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
+  <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days. Past test, not real money, after costs. Not financial advice.</description>
+  <language>en</language>
+  <lastBuildDate>Sun, 13 Dec 2026 18:32:00 GMT</lastBuildDate>
+  <ttl>360</ttl>
+  <item>
+    <title>JST moved OUT at the Dec 12 close</title>
+    <link>https://sigtide.com/coins/jst/</link>
+    <guid isPermaLink="false">sigtide-switch-JST-2026-12-12-out</guid>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    <description>JST moved OUT at the Dec 12 close ($0.1524). Its IN stretch since Sep 6: +37% after costs. Same days: Bitcoin −41%, the average coin (rebalanced daily) −33%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>NIGHT moved OUT at the Dec 11 close</title>
+    <link>https://sigtide.com/coins/night/</link>
+    <guid isPermaLink="false">sigtide-switch-NIGHT-2026-12-11-out</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    <description>NIGHT moved OUT at the Dec 11 close ($0.0397). Its IN stretch since Nov 15: −20% after costs. Same days: Bitcoin −28%, the average coin (rebalanced daily) −22%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>ALGO moved IN at the Dec 6 close</title>
+    <link>https://sigtide.com/coins/algo/</link>
+    <guid isPermaLink="false">sigtide-switch-ALGO-2026-12-06-in</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <description>ALGO moved IN at the Dec 6 close ($0.1236). While OUT since Oct 23, the price moved +16%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>PEPE moved OUT at the Nov 18 close</title>
+    <link>https://sigtide.com/coins/pepe/</link>
+    <guid isPermaLink="false">sigtide-switch-PEPE-2026-11-18-out</guid>
+    <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
+    <description>PEPE moved OUT at the Nov 18 close ($0.00000375). Its IN stretch since Aug 21: −9.2% after costs. Same days: Bitcoin −19%, the average coin (rebalanced daily) −9.8%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>NIGHT moved IN at the Nov 15 close</title>
+    <link>https://sigtide.com/coins/night/</link>
+    <guid isPermaLink="false">sigtide-switch-NIGHT-2026-11-15-in</guid>
+    <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+    <description>NIGHT moved IN at the Nov 15 close ($0.0495). While OUT since Nov 7, the price moved +23%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>XMR moved OUT at the Nov 14 close</title>
+    <link>https://sigtide.com/coins/xmr/</link>
+    <guid isPermaLink="false">sigtide-switch-XMR-2026-11-14-out</guid>
+    <pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>
+    <description>XMR moved OUT at the Nov 14 close ($470.69). Its IN stretch since Jul 17: +42% after costs. Same days: Bitcoin +0.3%, the average coin (rebalanced daily) +7.1%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>NIGHT moved OUT at the Nov 7 close</title>
+    <link>https://sigtide.com/coins/night/</link>
+    <guid isPermaLink="false">sigtide-switch-NIGHT-2026-11-07-out</guid>
+    <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+    <description>NIGHT moved OUT at the Nov 7 close ($0.0403). Its IN stretch since Aug 28: +107% after costs. Same days: Bitcoin −2.5%, the average coin (rebalanced daily) +10%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>QNT moved OUT at the Oct 31 close</title>
+    <link>https://sigtide.com/coins/qnt/</link>
+    <guid isPermaLink="false">sigtide-switch-QNT-2026-10-31-out</guid>
+    <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+    <description>QNT moved OUT at the Oct 31 close ($201.11). Its IN stretch since Aug 26: +217% after costs. Same days: Bitcoin −1.8%, the average coin (rebalanced daily) +14%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>NEAR moved OUT at the Oct 29 close</title>
+    <link>https://sigtide.com/coins/near/</link>
+    <guid isPermaLink="false">sigtide-switch-NEAR-2026-10-29-out</guid>
+    <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+    <description>NEAR moved OUT at the Oct 29 close ($4.06). Its IN stretch since Aug 24: +107% after costs. Same days: Bitcoin −1.3%, the average coin (rebalanced daily) +8.9%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>WLD moved OUT at the Oct 29 close</title>
+    <link>https://sigtide.com/coins/wld/</link>
+    <guid isPermaLink="false">sigtide-switch-WLD-2026-10-29-out</guid>
+    <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
+    <description>WLD moved OUT at the Oct 29 close ($0.3819). Its IN stretch since Aug 21: −5.0% after costs. Same days: Bitcoin −0.4%, the average coin (rebalanced daily) +9.6%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>AERO moved OUT at the Oct 26 close</title>
+    <link>https://sigtide.com/coins/aero/</link>
+    <guid isPermaLink="false">sigtide-switch-AERO-2026-10-26-out</guid>
+    <pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
+    <description>AERO moved OUT at the Oct 26 close ($0.6791). Its IN stretch since Aug 24: +24% after costs. Same days: Bitcoin +1.5%, the average coin (rebalanced daily) +16%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>FIL moved OUT at the Oct 25 close</title>
+    <link>https://sigtide.com/coins/fil/</link>
+    <guid isPermaLink="false">sigtide-switch-FIL-2026-10-25-out</guid>
+    <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+    <description>FIL moved OUT at the Oct 25 close ($0.9255). Its IN stretch since Aug 26: +29% after costs. Same days: Bitcoin +1.4%, the average coin (rebalanced daily) +16%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>RENDER moved OUT at the Oct 25 close</title>
+    <link>https://sigtide.com/coins/render/</link>
+    <guid isPermaLink="false">sigtide-switch-RENDER-2026-10-25-out</guid>
+    <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
+    <description>RENDER moved OUT at the Oct 25 close ($1.72). Its IN stretch since Aug 25: +14% after costs. Same days: Bitcoin +2.1%, the average coin (rebalanced daily) +18%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>SUI moved OUT at the Oct 24 close</title>
+    <link>https://sigtide.com/coins/sui/</link>
+    <guid isPermaLink="false">sigtide-switch-SUI-2026-10-24-out</guid>
+    <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
+    <description>SUI moved OUT at the Oct 24 close ($0.9387). Its IN stretch since Sep 19: +9.1% after costs. Same days: Bitcoin −0.5%, the average coin (rebalanced daily) +2.6%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>AAVE moved OUT at the Oct 24 close</title>
+    <link>https://sigtide.com/coins/aave/</link>
+    <guid isPermaLink="false">sigtide-switch-AAVE-2026-10-24-out</guid>
+    <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
+    <description>AAVE moved OUT at the Oct 24 close ($137.86). Its IN stretch since Aug 22: +8.7% after costs. Same days: Bitcoin +5.0%, the average coin (rebalanced daily) +18%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>JUP moved OUT at the Oct 24 close</title>
+    <link>https://sigtide.com/coins/jup/</link>
+    <guid isPermaLink="false">sigtide-switch-JUP-2026-10-24-out</guid>
+    <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
+    <description>JUP moved OUT at the Oct 24 close ($0.2895). Its IN stretch since Aug 25: +36% after costs. Same days: Bitcoin +3.0%, the average coin (rebalanced daily) +19%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>BTC moved OUT at the Oct 23 close</title>
+    <link>https://sigtide.com/coins/btc/</link>
+    <guid isPermaLink="false">sigtide-switch-BTC-2026-10-23-out</guid>
+    <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
+    <description>BTC moved OUT at the Oct 23 close ($81,189). Its IN stretch since Aug 20: +11% after costs. Same days: Bitcoin +11%, the average coin (rebalanced daily) +31%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>ALGO moved OUT at the Oct 23 close</title>
+    <link>https://sigtide.com/coins/algo/</link>
+    <guid isPermaLink="false">sigtide-switch-ALGO-2026-10-23-out</guid>
+    <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
+    <description>ALGO moved OUT at the Oct 23 close ($0.1061). Its IN stretch since Aug 23: +13% after costs. Same days: Bitcoin +4.5%, the average coin (rebalanced daily) +16%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>AVAX moved OUT at the Oct 22 close</title>
+    <link>https://sigtide.com/coins/avax/</link>
+    <guid isPermaLink="false">sigtide-switch-AVAX-2026-10-22-out</guid>
+    <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+    <description>AVAX moved OUT at the Oct 22 close ($9.13). Its IN stretch since Aug 21: +16% after costs. Same days: Bitcoin +3.9%, the average coin (rebalanced daily) +19%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>ONDO moved OUT at the Oct 22 close</title>
+    <link>https://sigtide.com/coins/ondo/</link>
+    <guid isPermaLink="false">sigtide-switch-ONDO-2026-10-22-out</guid>
+    <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+    <description>ONDO moved OUT at the Oct 22 close ($0.4287). Its IN stretch since Sep 19: +1.7% after costs. Same days: Bitcoin +0.2%, the average coin (rebalanced daily) +5.0%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>ATOM moved OUT at the Oct 22 close</title>
+    <link>https://sigtide.com/coins/atom/</link>
+    <guid isPermaLink="false">sigtide-switch-ATOM-2026-10-22-out</guid>
+    <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
+    <description>ATOM moved OUT at the Oct 22 close ($1.72). Its IN stretch since Aug 18: +21% after costs. Same days: Bitcoin +26%, the average coin (rebalanced daily) +50%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>ICP moved OUT at the Oct 21 close</title>
+    <link>https://sigtide.com/coins/icp/</link>
+    <guid isPermaLink="false">sigtide-switch-ICP-2026-10-21-out</guid>
+    <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+    <description>ICP moved OUT at the Oct 21 close ($2.89). Its IN stretch since Aug 14: +28% after costs. Same days: Bitcoin +33%, the average coin (rebalanced daily) +57%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>DOT moved OUT at the Oct 21 close</title>
+    <link>https://sigtide.com/coins/dot/</link>
+    <guid isPermaLink="false">sigtide-switch-DOT-2026-10-21-out</guid>
+    <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
+    <description>DOT moved OUT at the Oct 21 close ($1.14). Its IN stretch since Aug 23: +23% after costs. Same days: Bitcoin +8.2%, the average coin (rebalanced daily) +23%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>ENA moved OUT at the Oct 20 close</title>
+    <link>https://sigtide.com/coins/ena/</link>
+    <guid isPermaLink="false">sigtide-switch-ENA-2026-10-20-out</guid>
+    <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+    <description>ENA moved OUT at the Oct 20 close ($0.1961). Its IN stretch since Jul 21: +125% after costs. Same days: Bitcoin +25%, the average coin (rebalanced daily) +45%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>TAO moved OUT at the Oct 20 close</title>
+    <link>https://sigtide.com/coins/tao/</link>
+    <guid isPermaLink="false">sigtide-switch-TAO-2026-10-20-out</guid>
+    <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+    <description>TAO moved OUT at the Oct 20 close ($274.00). Its IN stretch since Aug 16: +40% after costs. Same days: Bitcoin +32%, the average coin (rebalanced daily) +56%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>PUMP moved OUT at the Oct 20 close</title>
+    <link>https://sigtide.com/coins/pump/</link>
+    <guid isPermaLink="false">sigtide-switch-PUMP-2026-10-20-out</guid>
+    <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+    <description>PUMP moved OUT at the Oct 20 close ($0.00487). Its IN stretch since Sep 20: +15% after costs. Same days: Bitcoin +2.3%, the average coin (rebalanced daily) +7.4%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>WLFI moved OUT at the Oct 20 close</title>
+    <link>https://sigtide.com/coins/wlfi/</link>
+    <guid isPermaLink="false">sigtide-switch-WLFI-2026-10-20-out</guid>
+    <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+    <description>WLFI moved OUT at the Oct 20 close ($0.0556). Its IN stretch since Oct 17: −2.8% after costs. Same days: Bitcoin +1.9%, the average coin (rebalanced daily) +3.5%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>SKY moved OUT at the Oct 20 close</title>
+    <link>https://sigtide.com/coins/sky/</link>
+    <guid isPermaLink="false">sigtide-switch-SKY-2026-10-20-out</guid>
+    <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
+    <description>SKY moved OUT at the Oct 20 close ($0.0763). Its IN stretch since Sep 19: +9.6% after costs. Same days: Bitcoin +2.2%, the average coin (rebalanced daily) +8.9%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>ADA moved OUT at the Oct 19 close</title>
+    <link>https://sigtide.com/coins/ada/</link>
+    <guid isPermaLink="false">sigtide-switch-ADA-2026-10-19-out</guid>
+    <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
+    <description>ADA moved OUT at the Oct 19 close ($0.2181). Its IN stretch since Jul 11: +31% after costs. Same days: Bitcoin +28%, the average coin (rebalanced daily) +43%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>CC moved OUT at the Oct 19 close</title>
+    <link>https://sigtide.com/coins/cc/</link>
+    <guid isPermaLink="false">sigtide-switch-CC-2026-10-19-out</guid>
+    <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
+    <description>CC moved OUT at the Oct 19 close ($0.1053). Its IN stretch since Sep 24: −7.7% after costs. Same days: Bitcoin −2.9%, the average coin (rebalanced daily) −2.1%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>LTC moved OUT at the Oct 18 close</title>
+    <link>https://sigtide.com/coins/ltc/</link>
+    <guid isPermaLink="false">sigtide-switch-LTC-2026-10-18-out</guid>
+    <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
+    <description>LTC moved OUT at the Oct 18 close ($59.12). Its IN stretch since Aug 21: +11% after costs. Same days: Bitcoin +4.8%, the average coin (rebalanced daily) +20%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>HBAR moved OUT at the Oct 17 close</title>
+    <link>https://sigtide.com/coins/hbar/</link>
+    <guid isPermaLink="false">sigtide-switch-HBAR-2026-10-17-out</guid>
+    <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+    <description>HBAR moved OUT at the Oct 17 close ($0.0853). Its IN stretch since Aug 22: +9.9% after costs. Same days: Bitcoin +5.7%, the average coin (rebalanced daily) +21%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>WLFI moved IN at the Oct 17 close</title>
+    <link>https://sigtide.com/coins/wlfi/</link>
+    <guid isPermaLink="false">sigtide-switch-WLFI-2026-10-17-in</guid>
+    <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+    <description>WLFI moved IN at the Oct 17 close ($0.0570). While OUT since Sep 24, the price moved +0.9%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>KAS moved OUT at the Oct 17 close</title>
+    <link>https://sigtide.com/coins/kas/</link>
+    <guid isPermaLink="false">sigtide-switch-KAS-2026-10-17-out</guid>
+    <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+    <description>KAS moved OUT at the Oct 17 close ($0.0353). Its IN stretch since Aug 24: +21% after costs. Same days: Bitcoin +3.2%, the average coin (rebalanced daily) +19%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>LINK moved OUT at the Oct 16 close</title>
+    <link>https://sigtide.com/coins/link/</link>
+    <guid isPermaLink="false">sigtide-switch-LINK-2026-10-16-out</guid>
+    <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
+    <description>LINK moved OUT at the Oct 16 close ($12.35). Its IN stretch since Jul 12: +54% after costs. Same days: Bitcoin +28%, the average coin (rebalanced daily) +46%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>BCH moved OUT at the Oct 16 close</title>
+    <link>https://sigtide.com/coins/bch/</link>
+    <guid isPermaLink="false">sigtide-switch-BCH-2026-10-16-out</guid>
+    <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
+    <description>BCH moved OUT at the Oct 16 close ($277.40). Its IN stretch since Sep 22: −20% after costs. Same days: Bitcoin −5.3%, the average coin (rebalanced daily) −1.5%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>BONK moved OUT at the Oct 16 close</title>
+    <link>https://sigtide.com/coins/bonk/</link>
+    <guid isPermaLink="false">sigtide-switch-BONK-2026-10-16-out</guid>
+    <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
+    <description>BONK moved OUT at the Oct 16 close ($0.00000307). Its IN stretch since Sep 20: +1.7% after costs. Same days: Bitcoin +0.5%, the average coin (rebalanced daily) +6.3%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>SOL moved OUT at the Oct 15 close</title>
+    <link>https://sigtide.com/coins/sol/</link>
+    <guid isPermaLink="false">sigtide-switch-SOL-2026-10-15-out</guid>
+    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
+    <description>SOL moved OUT at the Oct 15 close ($105.44). Its IN stretch since Aug 18: +36% after costs. Same days: Bitcoin +27%, the average coin (rebalanced daily) +55%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>BNB moved OUT at the Oct 15 close</title>
+    <link>https://sigtide.com/coins/bnb/</link>
+    <guid isPermaLink="false">sigtide-switch-BNB-2026-10-15-out</guid>
+    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
+    <description>BNB moved OUT at the Oct 15 close ($729.66). Its IN stretch since Jul 31: +24% after costs. Same days: Bitcoin +31%, the average coin (rebalanced daily) +54%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>ETC moved OUT at the Oct 15 close</title>
+    <link>https://sigtide.com/coins/etc/</link>
+    <guid isPermaLink="false">sigtide-switch-ETC-2026-10-15-out</guid>
+    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
+    <description>ETC moved OUT at the Oct 15 close ($8.01). Its IN stretch since Aug 23: +0.5% after costs. Same days: Bitcoin +5.8%, the average coin (rebalanced daily) +22%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>TON moved OUT at the Oct 15 close</title>
+    <link>https://sigtide.com/coins/ton/</link>
+    <guid isPermaLink="false">sigtide-switch-TON-2026-10-15-out</guid>
+    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
+    <description>TON moved OUT at the Oct 15 close ($1.38). Its IN stretch since Sep 23: −2.6% after costs. Same days: Bitcoin −2.5%, the average coin (rebalanced daily) +5.4%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>UNI moved OUT at the Oct 14 close</title>
+    <link>https://sigtide.com/coins/uni/</link>
+    <guid isPermaLink="false">sigtide-switch-UNI-2026-10-14-out</guid>
+    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+    <description>UNI moved OUT at the Oct 14 close ($7.19). Its IN stretch since Aug 25: +68% after costs. Same days: Bitcoin +4.0%, the average coin (rebalanced daily) +26%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>XLM moved OUT at the Oct 14 close</title>
+    <link>https://sigtide.com/coins/xlm/</link>
+    <guid isPermaLink="false">sigtide-switch-XLM-2026-10-14-out</guid>
+    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+    <description>XLM moved OUT at the Oct 14 close ($0.1825). Its IN stretch since Aug 24: −6.1% after costs. Same days: Bitcoin +3.4%, the average coin (rebalanced daily) +22%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>HYPE moved OUT at the Oct 14 close</title>
+    <link>https://sigtide.com/coins/hype/</link>
+    <guid isPermaLink="false">sigtide-switch-HYPE-2026-10-14-out</guid>
+    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+    <description>HYPE moved OUT at the Oct 14 close ($80.90). Its IN stretch since Aug 20: +9.4% after costs. Same days: Bitcoin +12%, the average coin (rebalanced daily) +37%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>POL moved OUT at the Oct 14 close</title>
+    <link>https://sigtide.com/coins/pol/</link>
+    <guid isPermaLink="false">sigtide-switch-POL-2026-10-14-out</guid>
+    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+    <description>POL moved OUT at the Oct 14 close ($0.0955). Its IN stretch since Aug 20: +17% after costs. Same days: Bitcoin +12%, the average coin (rebalanced daily) +37%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>SHIB moved OUT at the Oct 14 close</title>
+    <link>https://sigtide.com/coins/shib/</link>
+    <guid isPermaLink="false">sigtide-switch-SHIB-2026-10-14-out</guid>
+    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+    <description>SHIB moved OUT at the Oct 14 close ($0.00000509). Its IN stretch since Aug 19: +6.8% after costs. Same days: Bitcoin +18%, the average coin (rebalanced daily) +44%. Not real money. Not advice.</description>
+  </item>
+</channel>
+</rss>
