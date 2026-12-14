@@ -6,7 +6,7 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 23:57:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 04:00:00 GMT</lastBuildDate>
   <ttl>360</ttl>
   <item>
     <title>JST moved OUT at the Dec 12 close</title>
@@ -233,18 +233,18 @@
     <description>LTC moved OUT at the Oct 18 close ($59.12). Its IN stretch since Aug 21: +11% after costs. Same days: Bitcoin +4.8%, the average coin (rebalanced daily) +20%. Not real money. Not advice.</description>
   </item>
   <item>
-    <title>HBAR moved OUT at the Oct 17 close</title>
-    <link>https://sigtide.com/coins/hbar/</link>
-    <guid isPermaLink="false">sigtide-switch-HBAR-2026-10-17-out</guid>
-    <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
-    <description>HBAR moved OUT at the Oct 17 close ($0.0853). Its IN stretch since Aug 22: +9.9% after costs. Same days: Bitcoin +5.7%, the average coin (rebalanced daily) +21%. Not real money. Not advice.</description>
-  </item>
-  <item>
     <title>WLFI moved IN at the Oct 17 close</title>
     <link>https://sigtide.com/coins/wlfi/</link>
     <guid isPermaLink="false">sigtide-switch-WLFI-2026-10-17-in</guid>
     <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
     <description>WLFI moved IN at the Oct 17 close ($0.0570). While OUT since Sep 24, the price moved +0.9%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>HBAR moved OUT at the Oct 17 close</title>
+    <link>https://sigtide.com/coins/hbar/</link>
+    <guid isPermaLink="false">sigtide-switch-HBAR-2026-10-17-out</guid>
+    <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
+    <description>HBAR moved OUT at the Oct 17 close ($0.0853). Its IN stretch since Aug 22: +9.9% after costs. Same days: Bitcoin +5.7%, the average coin (rebalanced daily) +21%. Not real money. Not advice.</description>
   </item>
   <item>
     <title>KAS moved OUT at the Oct 17 close</title>
@@ -301,41 +301,6 @@
     <guid isPermaLink="false">sigtide-switch-TON-2026-10-15-out</guid>
     <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
     <description>TON moved OUT at the Oct 15 close ($1.38). Its IN stretch since Sep 23: −2.6% after costs. Same days: Bitcoin −2.5%, the average coin (rebalanced daily) +5.4%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>UNI moved OUT at the Oct 14 close</title>
-    <link>https://sigtide.com/coins/uni/</link>
-    <guid isPermaLink="false">sigtide-switch-UNI-2026-10-14-out</guid>
-    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-    <description>UNI moved OUT at the Oct 14 close ($7.19). Its IN stretch since Aug 25: +68% after costs. Same days: Bitcoin +4.0%, the average coin (rebalanced daily) +26%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>XLM moved OUT at the Oct 14 close</title>
-    <link>https://sigtide.com/coins/xlm/</link>
-    <guid isPermaLink="false">sigtide-switch-XLM-2026-10-14-out</guid>
-    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-    <description>XLM moved OUT at the Oct 14 close ($0.1825). Its IN stretch since Aug 24: −6.1% after costs. Same days: Bitcoin +3.4%, the average coin (rebalanced daily) +22%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>HYPE moved OUT at the Oct 14 close</title>
-    <link>https://sigtide.com/coins/hype/</link>
-    <guid isPermaLink="false">sigtide-switch-HYPE-2026-10-14-out</guid>
-    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-    <description>HYPE moved OUT at the Oct 14 close ($80.90). Its IN stretch since Aug 20: +9.4% after costs. Same days: Bitcoin +12%, the average coin (rebalanced daily) +37%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>POL moved OUT at the Oct 14 close</title>
-    <link>https://sigtide.com/coins/pol/</link>
-    <guid isPermaLink="false">sigtide-switch-POL-2026-10-14-out</guid>
-    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-    <description>POL moved OUT at the Oct 14 close ($0.0955). Its IN stretch since Aug 20: +17% after costs. Same days: Bitcoin +12%, the average coin (rebalanced daily) +37%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>SHIB moved OUT at the Oct 14 close</title>
-    <link>https://sigtide.com/coins/shib/</link>
-    <guid isPermaLink="false">sigtide-switch-SHIB-2026-10-14-out</guid>
-    <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
-    <description>SHIB moved OUT at the Oct 14 close ($0.00000509). Its IN stretch since Aug 19: +6.8% after costs. Same days: Bitcoin +18%, the average coin (rebalanced daily) +44%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
