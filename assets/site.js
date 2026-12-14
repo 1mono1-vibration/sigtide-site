@@ -24,7 +24,7 @@ function loadCoins() {
   return coinsPromise;
 }
 const answerHTML = c => c.a.split('{root}').join(ROOT);
-const goTo = c => { location.href = `${ROOT}coins/${c.s.toLowerCase()}/index.html`; };
+const goTo = c => { location.href = `${ROOT}coins/${c.s.toLowerCase()}/`; };
 
 /* ---------- one matcher for every search box on the site ----------
    Each word of the query must be the coin's ticker, a word of its name, the start of either, or another name for it.
@@ -411,7 +411,7 @@ const chips = [...hero.querySelectorAll('.h-chip')];
 
 function show(c) {
   card.innerHTML = answerHTML(c);
-  more.href = `${ROOT}coins/${c.s.toLowerCase()}/index.html`;
+  more.href = `${ROOT}coins/${c.s.toLowerCase()}/`;
   more.querySelector('span').textContent = `See the full ${c.s} page`;
   hero.classList.add('has-answer');
   chips.forEach(a => a.classList.toggle('is-on', a.dataset.sym === c.s));

@@ -6,7 +6,7 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 14:45:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 18:12:00 GMT</lastBuildDate>
   <ttl>360</ttl>
   <item>
     <title>JST moved OUT at the Dec 12 close</title>
