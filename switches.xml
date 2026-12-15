@@ -6,8 +6,15 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 14 Dec 2026 18:12:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 10:19:00 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>JST moved IN at the Dec 14 close</title>
+    <link>https://sigtide.com/coins/jst/</link>
+    <guid isPermaLink="false">sigtide-switch-JST-2026-12-14-in</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <description>JST moved IN at the Dec 14 close ($0.1523). While OUT since Dec 12, the price moved −0.1%. Not real money. Not advice.</description>
+  </item>
   <item>
     <title>JST moved OUT at the Dec 12 close</title>
     <link>https://sigtide.com/coins/jst/</link>
@@ -273,34 +280,6 @@
     <guid isPermaLink="false">sigtide-switch-BONK-2026-10-16-out</guid>
     <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
     <description>BONK moved OUT at the Oct 16 close ($0.00000307). Its IN stretch since Sep 20: +1.7% after costs. Same days: Bitcoin +0.5%, the average coin (rebalanced daily) +6.3%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>SOL moved OUT at the Oct 15 close</title>
-    <link>https://sigtide.com/coins/sol/</link>
-    <guid isPermaLink="false">sigtide-switch-SOL-2026-10-15-out</guid>
-    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-    <description>SOL moved OUT at the Oct 15 close ($105.44). Its IN stretch since Aug 18: +36% after costs. Same days: Bitcoin +27%, the average coin (rebalanced daily) +55%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>BNB moved OUT at the Oct 15 close</title>
-    <link>https://sigtide.com/coins/bnb/</link>
-    <guid isPermaLink="false">sigtide-switch-BNB-2026-10-15-out</guid>
-    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-    <description>BNB moved OUT at the Oct 15 close ($729.66). Its IN stretch since Jul 31: +24% after costs. Same days: Bitcoin +31%, the average coin (rebalanced daily) +54%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>ETC moved OUT at the Oct 15 close</title>
-    <link>https://sigtide.com/coins/etc/</link>
-    <guid isPermaLink="false">sigtide-switch-ETC-2026-10-15-out</guid>
-    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-    <description>ETC moved OUT at the Oct 15 close ($8.01). Its IN stretch since Aug 23: +0.5% after costs. Same days: Bitcoin +5.8%, the average coin (rebalanced daily) +22%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>TON moved OUT at the Oct 15 close</title>
-    <link>https://sigtide.com/coins/ton/</link>
-    <guid isPermaLink="false">sigtide-switch-TON-2026-10-15-out</guid>
-    <pubDate>Fri, 16 Oct 2026 00:00:00 GMT</pubDate>
-    <description>TON moved OUT at the Oct 15 close ($1.38). Its IN stretch since Sep 23: −2.6% after costs. Same days: Bitcoin −2.5%, the average coin (rebalanced daily) +5.4%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
