@@ -6,7 +6,7 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 15 Dec 2026 19:48:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 06:07:00 GMT</lastBuildDate>
   <ttl>360</ttl>
   <item>
     <title>JST moved IN at the Dec 14 close</title>
@@ -259,27 +259,6 @@
     <guid isPermaLink="false">sigtide-switch-KAS-2026-10-17-out</guid>
     <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
     <description>KAS moved OUT at the Oct 17 close ($0.0353). Its IN stretch since Aug 24: +21% after costs. Same days: Bitcoin +3.2%, the average coin (rebalanced daily) +19%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>LINK moved OUT at the Oct 16 close</title>
-    <link>https://sigtide.com/coins/link/</link>
-    <guid isPermaLink="false">sigtide-switch-LINK-2026-10-16-out</guid>
-    <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
-    <description>LINK moved OUT at the Oct 16 close ($12.35). Its IN stretch since Jul 12: +54% after costs. Same days: Bitcoin +28%, the average coin (rebalanced daily) +46%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>BCH moved OUT at the Oct 16 close</title>
-    <link>https://sigtide.com/coins/bch/</link>
-    <guid isPermaLink="false">sigtide-switch-BCH-2026-10-16-out</guid>
-    <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
-    <description>BCH moved OUT at the Oct 16 close ($277.40). Its IN stretch since Sep 22: −20% after costs. Same days: Bitcoin −5.3%, the average coin (rebalanced daily) −1.5%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>BONK moved OUT at the Oct 16 close</title>
-    <link>https://sigtide.com/coins/bonk/</link>
-    <guid isPermaLink="false">sigtide-switch-BONK-2026-10-16-out</guid>
-    <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
-    <description>BONK moved OUT at the Oct 16 close ($0.00000307). Its IN stretch since Sep 20: +1.7% after costs. Same days: Bitcoin +0.5%, the average coin (rebalanced daily) +6.3%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
