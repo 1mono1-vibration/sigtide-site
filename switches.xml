@@ -6,7 +6,7 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 21:23:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 06:24:00 GMT</lastBuildDate>
   <ttl>360</ttl>
   <item>
     <title>JST moved IN at the Dec 14 close</title>
@@ -238,27 +238,6 @@
     <guid isPermaLink="false">sigtide-switch-LTC-2026-10-18-out</guid>
     <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
     <description>LTC moved OUT at the Oct 18 close ($59.12). Its IN stretch since Aug 21: +11% after costs. Same days: Bitcoin +4.8%, the average coin (rebalanced daily) +20%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>WLFI moved IN at the Oct 17 close</title>
-    <link>https://sigtide.com/coins/wlfi/</link>
-    <guid isPermaLink="false">sigtide-switch-WLFI-2026-10-17-in</guid>
-    <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
-    <description>WLFI moved IN at the Oct 17 close ($0.0570). While OUT since Sep 24, the price moved +0.9%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>HBAR moved OUT at the Oct 17 close</title>
-    <link>https://sigtide.com/coins/hbar/</link>
-    <guid isPermaLink="false">sigtide-switch-HBAR-2026-10-17-out</guid>
-    <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
-    <description>HBAR moved OUT at the Oct 17 close ($0.0853). Its IN stretch since Aug 22: +9.9% after costs. Same days: Bitcoin +5.7%, the average coin (rebalanced daily) +21%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>KAS moved OUT at the Oct 17 close</title>
-    <link>https://sigtide.com/coins/kas/</link>
-    <guid isPermaLink="false">sigtide-switch-KAS-2026-10-17-out</guid>
-    <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
-    <description>KAS moved OUT at the Oct 17 close ($0.0353). Its IN stretch since Aug 24: +21% after costs. Same days: Bitcoin +3.2%, the average coin (rebalanced daily) +19%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
