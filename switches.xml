@@ -6,7 +6,7 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 18 Dec 2026 17:53:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 05:38:00 GMT</lastBuildDate>
   <ttl>360</ttl>
   <item>
     <title>JST moved IN at the Dec 14 close</title>
@@ -217,20 +217,6 @@
     <guid isPermaLink="false">sigtide-switch-SKY-2026-10-20-out</guid>
     <pubDate>Wed, 21 Oct 2026 00:00:00 GMT</pubDate>
     <description>SKY moved OUT at the Oct 20 close ($0.0763). Its IN stretch since Sep 19: +9.6% after costs. Same days: Bitcoin +2.2%, the average coin (rebalanced daily) +8.9%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>ADA moved OUT at the Oct 19 close</title>
-    <link>https://sigtide.com/coins/ada/</link>
-    <guid isPermaLink="false">sigtide-switch-ADA-2026-10-19-out</guid>
-    <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-    <description>ADA moved OUT at the Oct 19 close ($0.2181). Its IN stretch since Jul 11: +31% after costs. Same days: Bitcoin +28%, the average coin (rebalanced daily) +43%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>CC moved OUT at the Oct 19 close</title>
-    <link>https://sigtide.com/coins/cc/</link>
-    <guid isPermaLink="false">sigtide-switch-CC-2026-10-19-out</guid>
-    <pubDate>Tue, 20 Oct 2026 00:00:00 GMT</pubDate>
-    <description>CC moved OUT at the Oct 19 close ($0.1053). Its IN stretch since Sep 24: −7.7% after costs. Same days: Bitcoin −2.9%, the average coin (rebalanced daily) −2.1%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
