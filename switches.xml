@@ -6,7 +6,7 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 20 Dec 2026 17:31:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 06:05:00 GMT</lastBuildDate>
   <ttl>360</ttl>
   <item>
     <title>JST moved IN at the Dec 14 close</title>
@@ -168,20 +168,6 @@
     <guid isPermaLink="false">sigtide-switch-ATOM-2026-10-22-out</guid>
     <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
     <description>ATOM moved OUT at the Oct 22 close ($1.72). Its IN stretch since Aug 18: +21% after costs. Same days: Bitcoin +26%, the average coin (rebalanced daily) +50%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>ICP moved OUT at the Oct 21 close</title>
-    <link>https://sigtide.com/coins/icp/</link>
-    <guid isPermaLink="false">sigtide-switch-ICP-2026-10-21-out</guid>
-    <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
-    <description>ICP moved OUT at the Oct 21 close ($2.89). Its IN stretch since Aug 14: +28% after costs. Same days: Bitcoin +33%, the average coin (rebalanced daily) +57%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>DOT moved OUT at the Oct 21 close</title>
-    <link>https://sigtide.com/coins/dot/</link>
-    <guid isPermaLink="false">sigtide-switch-DOT-2026-10-21-out</guid>
-    <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
-    <description>DOT moved OUT at the Oct 21 close ($1.14). Its IN stretch since Aug 23: +23% after costs. Same days: Bitcoin +8.2%, the average coin (rebalanced daily) +23%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
