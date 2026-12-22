@@ -6,8 +6,15 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 21 Dec 2026 21:20:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 07:02:00 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>ENA moved IN at the Dec 21 close</title>
+    <link>https://sigtide.com/coins/ena/</link>
+    <guid isPermaLink="false">sigtide-switch-ENA-2026-12-21-in</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <description>ENA moved IN at the Dec 21 close ($0.1219). While OUT since Oct 20, the price moved −38%. Not real money. Not advice.</description>
+  </item>
   <item>
     <title>JST moved IN at the Dec 14 close</title>
     <link>https://sigtide.com/coins/jst/</link>
@@ -147,27 +154,6 @@
     <guid isPermaLink="false">sigtide-switch-ALGO-2026-10-23-out</guid>
     <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
     <description>ALGO moved OUT at the Oct 23 close ($0.1061). Its IN stretch since Aug 23: +13% after costs. Same days: Bitcoin +4.5%, the average coin (rebalanced daily) +16%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>AVAX moved OUT at the Oct 22 close</title>
-    <link>https://sigtide.com/coins/avax/</link>
-    <guid isPermaLink="false">sigtide-switch-AVAX-2026-10-22-out</guid>
-    <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
-    <description>AVAX moved OUT at the Oct 22 close ($9.13). Its IN stretch since Aug 21: +16% after costs. Same days: Bitcoin +3.9%, the average coin (rebalanced daily) +19%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>ONDO moved OUT at the Oct 22 close</title>
-    <link>https://sigtide.com/coins/ondo/</link>
-    <guid isPermaLink="false">sigtide-switch-ONDO-2026-10-22-out</guid>
-    <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
-    <description>ONDO moved OUT at the Oct 22 close ($0.4287). Its IN stretch since Sep 19: +1.7% after costs. Same days: Bitcoin +0.2%, the average coin (rebalanced daily) +5.0%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>ATOM moved OUT at the Oct 22 close</title>
-    <link>https://sigtide.com/coins/atom/</link>
-    <guid isPermaLink="false">sigtide-switch-ATOM-2026-10-22-out</guid>
-    <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
-    <description>ATOM moved OUT at the Oct 22 close ($1.72). Its IN stretch since Aug 18: +21% after costs. Same days: Bitcoin +26%, the average coin (rebalanced daily) +50%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
