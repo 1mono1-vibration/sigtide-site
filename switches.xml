@@ -6,8 +6,22 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Tue, 22 Dec 2026 19:37:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 06:27:00 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>PEPE moved IN at the Dec 22 close</title>
+    <link>https://sigtide.com/coins/pepe/</link>
+    <guid isPermaLink="false">sigtide-switch-PEPE-2026-12-22-in</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <description>PEPE moved IN at the Dec 22 close ($0.00000402). While OUT since Nov 18, the price moved +7.2%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>CC moved IN at the Dec 22 close</title>
+    <link>https://sigtide.com/coins/cc/</link>
+    <guid isPermaLink="false">sigtide-switch-CC-2026-12-22-in</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <description>CC moved IN at the Dec 22 close ($0.0842). While OUT since Oct 19, the price moved −20%. Not real money. Not advice.</description>
+  </item>
   <item>
     <title>ENA moved IN at the Dec 21 close</title>
     <link>https://sigtide.com/coins/ena/</link>
@@ -140,20 +154,6 @@
     <guid isPermaLink="false">sigtide-switch-JUP-2026-10-24-out</guid>
     <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
     <description>JUP moved OUT at the Oct 24 close ($0.2895). Its IN stretch since Aug 25: +36% after costs. Same days: Bitcoin +3.0%, the average coin (rebalanced daily) +19%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>BTC moved OUT at the Oct 23 close</title>
-    <link>https://sigtide.com/coins/btc/</link>
-    <guid isPermaLink="false">sigtide-switch-BTC-2026-10-23-out</guid>
-    <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-    <description>BTC moved OUT at the Oct 23 close ($81,189). Its IN stretch since Aug 20: +11% after costs. Same days: Bitcoin +11%, the average coin (rebalanced daily) +31%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>ALGO moved OUT at the Oct 23 close</title>
-    <link>https://sigtide.com/coins/algo/</link>
-    <guid isPermaLink="false">sigtide-switch-ALGO-2026-10-23-out</guid>
-    <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
-    <description>ALGO moved OUT at the Oct 23 close ($0.1061). Its IN stretch since Aug 23: +13% after costs. Same days: Bitcoin +4.5%, the average coin (rebalanced daily) +16%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
