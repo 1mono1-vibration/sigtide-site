@@ -6,8 +6,15 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 23 Dec 2026 19:18:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 06:38:00 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>HYPE moved IN at the Dec 23 close</title>
+    <link>https://sigtide.com/coins/hype/</link>
+    <guid isPermaLink="false">sigtide-switch-HYPE-2026-12-23-in</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <description>HYPE moved IN at the Dec 23 close ($68.20). While OUT since Oct 14, the price moved −16%. Not real money. Not advice.</description>
+  </item>
   <item>
     <title>PEPE moved IN at the Dec 22 close</title>
     <link>https://sigtide.com/coins/pepe/</link>
@@ -133,27 +140,6 @@
     <guid isPermaLink="false">sigtide-switch-RENDER-2026-10-25-out</guid>
     <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
     <description>RENDER moved OUT at the Oct 25 close ($1.72). Its IN stretch since Aug 25: +14% after costs. Same days: Bitcoin +2.1%, the average coin (rebalanced daily) +18%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>SUI moved OUT at the Oct 24 close</title>
-    <link>https://sigtide.com/coins/sui/</link>
-    <guid isPermaLink="false">sigtide-switch-SUI-2026-10-24-out</guid>
-    <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
-    <description>SUI moved OUT at the Oct 24 close ($0.9387). Its IN stretch since Sep 19: +9.1% after costs. Same days: Bitcoin −0.5%, the average coin (rebalanced daily) +2.6%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>AAVE moved OUT at the Oct 24 close</title>
-    <link>https://sigtide.com/coins/aave/</link>
-    <guid isPermaLink="false">sigtide-switch-AAVE-2026-10-24-out</guid>
-    <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
-    <description>AAVE moved OUT at the Oct 24 close ($137.86). Its IN stretch since Aug 22: +8.7% after costs. Same days: Bitcoin +5.0%, the average coin (rebalanced daily) +18%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>JUP moved OUT at the Oct 24 close</title>
-    <link>https://sigtide.com/coins/jup/</link>
-    <guid isPermaLink="false">sigtide-switch-JUP-2026-10-24-out</guid>
-    <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
-    <description>JUP moved OUT at the Oct 24 close ($0.2895). Its IN stretch since Aug 25: +36% after costs. Same days: Bitcoin +3.0%, the average coin (rebalanced daily) +19%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
