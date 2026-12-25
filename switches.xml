@@ -6,8 +6,22 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Thu, 24 Dec 2026 19:12:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 06:46:00 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>LTC moved IN at the Dec 24 close</title>
+    <link>https://sigtide.com/coins/ltc/</link>
+    <guid isPermaLink="false">sigtide-switch-LTC-2026-12-24-in</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <description>LTC moved IN at the Dec 24 close ($42.64). While OUT since Oct 18, the price moved −28%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>PUMP moved IN at the Dec 24 close</title>
+    <link>https://sigtide.com/coins/pump/</link>
+    <guid isPermaLink="false">sigtide-switch-PUMP-2026-12-24-in</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <description>PUMP moved IN at the Dec 24 close ($0.00318). While OUT since Oct 20, the price moved −35%. Not real money. Not advice.</description>
+  </item>
   <item>
     <title>HYPE moved IN at the Dec 23 close</title>
     <link>https://sigtide.com/coins/hype/</link>
@@ -126,20 +140,6 @@
     <guid isPermaLink="false">sigtide-switch-AERO-2026-10-26-out</guid>
     <pubDate>Tue, 27 Oct 2026 00:00:00 GMT</pubDate>
     <description>AERO moved OUT at the Oct 26 close ($0.6791). Its IN stretch since Aug 24: +24% after costs. Same days: Bitcoin +1.5%, the average coin (rebalanced daily) +16%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>FIL moved OUT at the Oct 25 close</title>
-    <link>https://sigtide.com/coins/fil/</link>
-    <guid isPermaLink="false">sigtide-switch-FIL-2026-10-25-out</guid>
-    <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
-    <description>FIL moved OUT at the Oct 25 close ($0.9255). Its IN stretch since Aug 26: +29% after costs. Same days: Bitcoin +1.4%, the average coin (rebalanced daily) +16%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>RENDER moved OUT at the Oct 25 close</title>
-    <link>https://sigtide.com/coins/render/</link>
-    <guid isPermaLink="false">sigtide-switch-RENDER-2026-10-25-out</guid>
-    <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
-    <description>RENDER moved OUT at the Oct 25 close ($1.72). Its IN stretch since Aug 25: +14% after costs. Same days: Bitcoin +2.1%, the average coin (rebalanced daily) +18%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
