@@ -284,7 +284,7 @@ function read(text, coins = []) {
 }
 /* a sentence before it is saved (ideas/worker.js): no email address, link, @name or phone number, at most 200 characters */
 const phone = m => { const g = m.match(/\d+/g), big = g.filter(x => x.length > 2); return g.join('').length > 8 && !g.every(x => /^20[0-3]\d$/.test(x)) && (/^[+0(]/.test(m) || big.length > 2 || g.some(x => x.length > 5)); };   // also card numbers; "9 21 50 100 200" stays
-const scrub = s => String(s).slice(0, 2000).replace(/\S+@\S+|@\w{3,}|\b(?:https?:\/\/|www\.|t\.me\/)\S+/gi, '…').replace(/[+(]?\d[\d\s().-]{6,}\d/g, m => phone(m) ? '…' : m).replace(/\s+/g, ' ').trim().slice(0, 200);
+const scrub = s => String(s).slice(0, 2000).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g, ' ').replace(/\S+@\S+|@\w{3,}|\b(?:https?:\/\/|www\.|t\.me\/)\S+/gi, '…').replace(/[+(]?\d[\d\s().-]{6,}\d/g, m => phone(m) ? '…' : m).replace(/\s+/g, ' ').trim().slice(0, 200);
 root.Reader = {FAMOUS, SAY, scrub, describe, plain, name, clean, read};
 })(typeof window === 'undefined' ? globalThis : window);
 
