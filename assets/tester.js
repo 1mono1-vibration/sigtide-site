@@ -282,7 +282,10 @@ function read(text, coins = []) {
   }
   r.title = name(r); return {rule: r, coin, note: notes.join(' ')};
 }
-root.Reader = {FAMOUS, SAY, describe, plain, name, clean, read};
+/* a sentence before it is saved (ideas/worker.js): no email address, link, @name or phone number, at most 200 characters */
+const phone = m => { const g = m.match(/\d+/g), big = g.filter(x => x.length > 2); return g.join('').length > 8 && !g.every(x => /^20[0-3]\d$/.test(x)) && (/^[+0(]/.test(m) || big.length > 2 || g.some(x => x.length > 5)); };   // also card numbers; "9 21 50 100 200" stays
+const scrub = s => String(s).slice(0, 2000).replace(/\S+@\S+|@\w{3,}|\b(?:https?:\/\/|www\.|t\.me\/)\S+/gi, '…').replace(/[+(]?\d[\d\s().-]{6,}\d/g, m => phone(m) ? '…' : m).replace(/\s+/g, ' ').trim().slice(0, 200);
+root.Reader = {FAMOUS, SAY, scrub, describe, plain, name, clean, read};
 })(typeof window === 'undefined' ? globalThis : window);
 
 /* The home page: say a trading idea, see what it did on every coin we follow, next to just holding.
@@ -292,7 +295,7 @@ root.Reader = {FAMOUS, SAY, describe, plain, name, clean, read};
 'use strict';
 const box = document.getElementById('tester'); if (!box) return;
 const $ = i => document.getElementById(i), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
-const ROOT = document.body.dataset.root || '', META = JSON.parse($('t-meta').textContent), COINS = META.coins, E = window.Engine, {FAMOUS, describe, name, clean, read} = window.Reader;
+const ROOT = document.body.dataset.root || '', META = JSON.parse($('t-meta').textContent), COINS = META.coins, E = window.Engine, {FAMOUS, describe, name, clean, read, scrub} = window.Reader;
 const WINS = [['1y', '1 year'], ['2022-12-31', '2023+'], ['', 'All']], ERAS = [['2018 to 2022', '2017-12-31', '2022-12-31'], ['Since 2023', '2022-12-31', '']];
 const copy = x => JSON.parse(JSON.stringify(x));
 let S = {rule: FAMOUS[0], coin: 'BTC', win: '2022-12-31', sum: 1000}, anim = 0, all = false;
@@ -388,9 +391,16 @@ function show(still) {
 }
 
 /* ---------- what a visitor can do ---------- */
+/* The typed sentence goes to ideas/worker.js, which saves it with the day and nothing about the person (/privacy/). Famous
+   ideas, changed numbers and opened links are never sent, and nothing is when the browser asks sites not to track. */
+let told = '';
+function remember(t) {
+  if (!META.ideas || navigator.globalPrivacyControl || navigator.doNotTrack === '1' || t === told) return;
+  told = t; fetch(META.ideas, {method: 'POST', body: scrub(t), keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer'}).catch(() => {});
+}
 $('t-form').addEventListener('submit', e => {
   e.preventDefault(); const t = $('t-idea').value.trim(); if (!t) { $('t-idea').focus(); return; }
-  const r = read(t, COINS); if (r.cannot) { note(r.cannot); return; }
+  remember(t); const r = read(t, COINS); if (r.cannot) { note(r.cannot); return; }
   if (r.coin) S.coin = r.coin; use(r.rule, r.note); $('t-idea').blur(); top();
 });
 $('t-idea').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('t-form').requestSubmit(); } });
