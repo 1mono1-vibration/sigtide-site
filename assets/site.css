@@ -135,6 +135,9 @@ a{color:var(--violet-dark)}
 .ribbon i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.05em;line-height:1;min-width:2px}
 .r-in{background:var(--in);color:var(--ink)}
 .r-out{background:#dfe3ea;color:var(--out-text)}
+/* The grey of an OUT dot. The site draws no dots since 2026-12-28, but three scripts read this rule: the X card and the
+   brand images (engine: export_share_card.py, build_brand.py) and the clips (clips/build_clips.py). build.py checks it. */
+.dots i{background:#dfe3ea}
 /* the coins that are IN today, by icon and name (in_coins) */
 .incoins{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 4px;margin-top:12px}
 .incoins a{display:flex;flex-direction:column;align-items:center;gap:5px;border-radius:12px;color:var(--ink);text-decoration:none}
