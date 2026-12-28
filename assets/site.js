@@ -371,7 +371,7 @@ function hoverTips(host, sel, text) {
   });
 }
 
-/* ---------- Simple: against Bitcoin, month by month, who is IN today ---------- */
+/* ---------- Simple: against Bitcoin, month by month ---------- */
 const vs1 = $('[data-k="vs1"]');
 if (vs1) {
   const v = D.vs.year, lo = +vs1.dataset.lo, hi = +vs1.dataset.hi;
@@ -386,10 +386,6 @@ if (mo) {
     return `${MON[mm - 1]} ${y}${partial ? ' so far' : ''}: <b>${pct(m[1])}</b> &middot; IN on ${m[2]} of ${m[3]} days`;
   });
 }
-hoverTips($('[data-k="dots"]').parentElement, 'a', el => {
-  const x = D.dots[+el.dataset.i];
-  return `<b>${esc(x[0])}</b> &middot; ${x[1] ? 'IN' : 'OUT'} since ${fmt(day(x[2]))}`;
-});
 
 /* ---------- Pro: one chart ---------- */
 const box = $('#px'), plot = $('.px-plot', box), svg = $('svg', plot);
@@ -427,19 +423,19 @@ function money(a, on) {
   }
   return {rule, held};
 }
-function falls(v) {
-  let top = 0;
-  return v.map(x => { top = Math.max(top, x); return (x / top - 1) * 100; });
+function worst(v) {
+  let top = 0, low = 0;
+  v.forEach(x => { top = Math.max(top, x); low = Math.min(low, x / top - 1); });
+  return low * 100;
 }
-const worst = v => Math.min(...falls(v));
 
 function build() {
   const all = win === 'all', on = states();
-  const test = layer === 'usd' || layer === 'high';
+  const test = layer === 'usd';
   const a = all ? (test ? start : 0) : Math.max(test ? start : 0, n - win), step = all && n - a > 400 ? 7 : 1;
-  const v = {on, lines: [], base: null, log: all && layer !== 'high'};
+  const v = {on, lines: [], base: null, log: all};
   const days = () => { const o = []; for (let i = n - 1; i >= a; i -= step) o.unshift(i); return o; };
-  const since = all ? ` since ${fmtMonth(test ? day(D.since) : day(D.start, a))}` : `, last ${n - a} days`;
+  const since = all ? ` since ${fmtMonth(day(D.start, a))}` : `, last ${n - a} days`;
   if (layer === 'price' || layer === 'avg') {
     v.idx = days();
     v.lines.push(['pl-ink', v.idx.map(i => c[i])]);
@@ -467,20 +463,11 @@ function build() {
     const at = s => v.idx.map(i => s[i - a]);
     const end = k => whole ? D.end[k] : m[k][m[k].length - 1], deep = k => whole ? D.worst[k] : worst(m[k]);
     v.note = PAST;
-    if (layer === 'usd') {
-      v.lines.push(['pl-held', at(m.held)], ['pl-rule', at(m.rule)]);
-      v.base = 100;
-      v.title = `$100 in ${sym} since ${whole ? fmtMonth(day(D.since)) : fmt(day(D.start, a))}`;
-      v.key = [['k-rule', `The rule <b>${usd(end('rule'))}</b>, worst fall ${pct(deep('rule'))}`], ['k-held', `Just held <b>${usd(end('held'))}</b>, worst fall ${pct(deep('held'))}`]];
-      v.tip = k => `${fmt(day(D.start, v.idx[k]))}<br>The rule <b>${usd(m.rule[v.idx[k] - a])}</b> &middot; Just held <b>${usd(m.held[v.idx[k] - a])}</b>`;
-    } else {
-      const f = {rule: falls(m.rule), held: falls(m.held)};
-      v.lines.push(['pl-held', at(f.held)], ['pl-rule', at(f.rule)]);
-      v.base = 0;
-      v.title = `Fall from the highest point${since}`;
-      v.key = [['k-rule', `The rule, worst <b>${pct(deep('rule'))}</b>`], ['k-held', `Just held, worst <b>${pct(deep('held'))}</b>`]];
-      v.tip = k => `${fmt(day(D.start, v.idx[k]))}<br>The rule <b>${pct(f.rule[v.idx[k] - a])}</b> &middot; Just held <b>${pct(f.held[v.idx[k] - a])}</b>`;
-    }
+    v.lines.push(['pl-held', at(m.held)], ['pl-rule', at(m.rule)]);
+    v.base = 100;
+    v.title = `$100 in ${sym} since ${whole ? fmtMonth(day(D.since)) : fmt(day(D.start, a))}`;
+    v.key = [['k-rule', `The rule <b>${usd(end('rule'))}</b>, worst fall ${pct(deep('rule'))}`], ['k-held', `Just held <b>${usd(end('held'))}</b>, worst fall ${pct(deep('held'))}`]];
+    v.tip = k => `${fmt(day(D.start, v.idx[k]))}<br>The rule <b>${usd(m.rule[v.idx[k] - a])}</b> &middot; Just held <b>${usd(m.held[v.idx[k] - a])}</b>`;
   } else {
     const w = all ? D.vs.all : D.vs.year.slice(-win), first = 1 + w[0] / 100, vals = w.map(x => (1 + x / 100) / first);
     v.idx = w.map((_, k) => n - 1 - (all ? 7 : 1) * (w.length - 1 - k));
