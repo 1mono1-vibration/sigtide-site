@@ -269,6 +269,302 @@ document.querySelectorAll('[data-chart]').forEach(box => {
 });
 })();
 
+/* ===== 25_pro.js ===== */
+/* Simple / Pro view (src/pro.py): the #pro address, a readout on the small charts, and the one Pro chart. The view
+   itself is two radio inputs, so the page works with this file off. */
+(() => {
+'use strict';
+const dataEl = document.getElementById('pro-data');
+if (!dataEl) return;
+const D = JSON.parse(dataEl.textContent);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MINUS = '\u2212';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[ch]));
+
+/* ---------- the view lives in the address (#pro), never in the browser's storage ---------- */
+const vPro = $('#v-pro'), vSimple = $('#v-simple');
+if (location.hash === '#pro') vPro.checked = true;
+const keep = () => history.replaceState(null, '', vPro.checked ? '#pro' : location.pathname + location.search);
+vPro.addEventListener('change', keep);
+vSimple.addEventListener('change', keep);
+
+/* ---------- formats (the same rules as shared.py) ---------- */
+function pct(x) {
+  const a = Math.abs(x);
+  const s = Math.round(a * 10) / 10 >= 10 ? Math.round(a).toLocaleString('en-US') : a.toFixed(1);
+  if (parseFloat(s.replace(/,/g, '')) === 0) return '0%';
+  return (x < 0 ? MINUS : '+') + s + '%';
+}
+const tone = x => pct(x) === '0%' ? 'zero' : x > 0 ? 'up' : 'down';
+const usd = x => '$' + Math.round(x).toLocaleString('en-US');
+function price(x) {
+  if (x >= 1000) return '$' + Math.round(x).toLocaleString('en-US');
+  if (x >= 1) return '$' + x.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  if (x >= 0.01) return '$' + x.toFixed(4);
+  return '$' + x.toFixed(Math.min(12, -Math.floor(Math.log10(x)) + 2));
+}
+function day(iso, k) {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + (k || 0)));
+}
+const fmt = t => `${MON[t.getUTCMonth()]} ${t.getUTCDate()}, ${t.getUTCFullYear()}`;
+const fmtMonth = t => `${MON[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
+const refName = D.vs.name === 'Bitcoin' ? 'Bitcoin' : 'the average coin';
+
+/* ---------- drawing ---------- */
+const W = 1000, H = 300;
+function path(vals, lo, hi) {
+  const step = W / Math.max(vals.length - 1, 1);
+  let d = '', pen = 'M';
+  vals.forEach((v, i) => {
+    if (v === null) { pen = 'M'; return; }
+    d += `${pen}${(i * step).toFixed(1)} ${((hi - v) / (hi - lo) * H).toFixed(1)}`;
+    pen = 'L';
+  });
+  return d;
+}
+
+function scrub(el, count, at) {
+  const add = cls => { const d = document.createElement('div'); d.className = cls; d.hidden = true; el.appendChild(d); return d; };
+  const cross = add('cross'), hd = add('hd'), tip = add('tip');
+  function show(e) {
+    const n = count(), r = el.getBoundingClientRect();
+    if (!n || !r.width) return;
+    const k = Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (n - 1));
+    const o = at(k), x = k / Math.max(1, n - 1) * r.width;
+    cross.hidden = hd.hidden = tip.hidden = false;
+    cross.style.left = hd.style.left = x + 'px';
+    hd.style.top = o.y * r.height + 'px';
+    tip.innerHTML = o.html;
+    const half = tip.offsetWidth / 2 + 2;
+    tip.style.left = Math.max(half, Math.min(r.width - half, x)) + 'px';
+  }
+  const hide = () => { cross.hidden = hd.hidden = tip.hidden = true; };
+  el.addEventListener('pointermove', show);
+  el.addEventListener('pointerdown', show);
+  el.addEventListener('pointerleave', hide);
+  el.addEventListener('pointercancel', hide);
+  return hide;
+}
+
+/* a note over any element with a data index, inside its block */
+function hoverTips(host, sel, text) {
+  const tip = document.createElement('div');
+  tip.className = 'ptip';
+  tip.hidden = true;
+  host.appendChild(tip);
+  const show = el => {
+    const h = host.getBoundingClientRect(), r = el.getBoundingClientRect();
+    tip.innerHTML = text(el);
+    tip.hidden = false;
+    const half = tip.offsetWidth / 2 + 2, x = r.left - h.left + r.width / 2;
+    tip.style.left = Math.max(half, Math.min(h.width - half, x)) + 'px';
+    tip.style.top = (r.top - h.top - tip.offsetHeight - 6) + 'px';
+  };
+  $$(sel, host).forEach(el => {
+    el.addEventListener('pointerenter', () => show(el));
+    el.addEventListener('focus', () => show(el));
+    el.addEventListener('pointerleave', () => { tip.hidden = true; });
+    el.addEventListener('blur', () => { tip.hidden = true; });
+  });
+}
+
+/* ---------- Simple: against Bitcoin, month by month, who is IN today ---------- */
+const vs1 = $('[data-k="vs1"]');
+if (vs1) {
+  const v = D.vs.year, lo = +vs1.dataset.lo, hi = +vs1.dataset.hi;
+  scrub(vs1, () => v.length, k => ({y: (hi - v[k]) / (hi - lo),
+    html: `${fmt(day(D.vs.year_from, k))} &middot; <b>${pct(v[k])}</b> against ${refName}`}));
+}
+const mo = $('[data-k="mo"]');
+if (mo) {
+  hoverTips(mo.parentElement, 'li', el => {
+    const m = D.months[+el.dataset.i], [y, mm] = m[0].split('-').map(Number);
+    const partial = +el.dataset.i === D.months.length - 1 && m[3] < new Date(Date.UTC(y, mm, 0)).getUTCDate();
+    return `${MON[mm - 1]} ${y}${partial ? ' so far' : ''}: <b>${pct(m[1])}</b> &middot; IN on ${m[2]} of ${m[3]} days`;
+  });
+}
+hoverTips($('[data-k="dots"]').parentElement, 'a', el => {
+  const x = D.dots[+el.dataset.i];
+  return `<b>${esc(x[0])}</b> &middot; ${x[1] ? 'IN' : 'OUT'} since ${fmt(day(x[2]))}`;
+});
+
+/* ---------- Pro: one chart ---------- */
+const box = $('#px'), plot = $('.px-plot', box), svg = $('svg', plot);
+const title = $('#px-t'), key = $('#px-k'), note = $('#px-n'), lab = $('#px-lab'), selF = $('#lab-f'), selS = $('#lab-s');
+const c = D.closes, n = c.length, sym = esc(D.sym), start = D.i0 - 1;      /* start: the day the record's $100 begins */
+const PAST = 'Past test, after costs. It says nothing about the future.';
+const LOG = ' Log scale: each step is the same percent.';
+let layer = 'avg', win = $('[data-w="180"]', box) ? '180' : 'all', view = null;
+
+const memo = {};
+function average(len) {
+  if (!memo[len]) {
+    let s = 0;
+    memo[len] = c.map((x, i) => {
+      s += x - (i >= len ? c[i - len] : 0);
+      return i >= len - 1 ? s / len : null;
+    });
+  }
+  return memo[len];
+}
+const ours = () => +selF.value === D.fast && +selS.value === D.slow;
+/* one IN or OUT per day: the page's own states for the rule, computed here for another pair */
+function states() {
+  if (layer !== 'avg' || ours()) return i => D.in[i] === '1';
+  const f = average(+selF.value), s = average(+selS.value);
+  return i => f[i] !== null && s[i] !== null && f[i] > s[i];
+}
+/* $100 from day a to the last day, the record's method: the state at one close applies to the next day, each switch costs */
+function money(a, on) {
+  const rule = [100], held = [100];
+  for (let i = a + 1; i < n; i++) {
+    const move = c[i] / c[i - 1], s = on(i - 1), before = i >= 2 && on(i - 2);
+    rule.push(rule[rule.length - 1] * (1 + (s ? move - 1 : 0) - (s !== before ? D.cost : 0)));
+    held.push(held[held.length - 1] * move);
+  }
+  return {rule, held};
+}
+function falls(v) {
+  let top = 0;
+  return v.map(x => { top = Math.max(top, x); return (x / top - 1) * 100; });
+}
+const worst = v => Math.min(...falls(v));
+
+function build() {
+  const all = win === 'all', on = states();
+  const test = layer === 'usd' || layer === 'high';
+  const a = all ? (test ? start : 0) : Math.max(test ? start : 0, n - win), step = all && n - a > 400 ? 7 : 1;
+  const v = {on, lines: [], base: null, log: all && layer !== 'high'};
+  const days = () => { const o = []; for (let i = n - 1; i >= a; i -= step) o.unshift(i); return o; };
+  const since = all ? ` since ${fmtMonth(test ? day(D.since) : day(D.start, a))}` : `, last ${n - a} days`;
+  if (layer === 'price' || layer === 'avg') {
+    v.idx = days();
+    v.lines.push(['pl-ink', v.idx.map(i => c[i])]);
+    if (layer === 'avg') {
+      const f = average(+selF.value), s = average(+selS.value);
+      v.lines.unshift(['pl-slow', v.idx.map(i => s[i])], ['pl-rule', v.idx.map(i => f[i])]);
+      const m = money(start, on).rule;
+      v.title = `${sym} and two averages${since}`;
+      v.note = ours() ? `Shaded: IN, the ${D.fast}-day average is above the ${D.slow}-day.`
+        : `$100 since ${fmtMonth(day(D.since))}: ${selF.value}/${selS.value} made ${usd(m[m.length - 1])} (worst fall ${pct(worst(m))}), ` +
+          `our ${D.fast}/${D.slow} ${usd(D.end.rule)} (${pct(D.worst.rule)}). Some pair always looks best afterwards. Past test, after costs.`;
+    } else {
+      const chg = (c[n - 1] / c[a] - 1) * 100;
+      v.title = `${sym} price${since} <span class="${tone(chg)}">${pct(chg)}</span>`;
+      v.note = 'Shaded: the rule was IN.';
+    }
+    v.tip = k => {
+      const i = v.idx[k], t = stretch(on, i);
+      return `${fmt(day(D.start, i))} &middot; ${price(c[i])} &middot; <b>${on(i) ? 'IN' : 'OUT'}</b>` +
+        (t ? `<br>IN ${fmt(day(D.start, t.a))} &ndash; ${t.b === null ? 'today' : fmt(day(D.start, t.b))}: <b>${pct(t.r)}</b>${t.b === null ? ' so far' : ''}` : '');
+    };
+  } else if (test) {
+    const m = money(a, on), whole = a === start;
+    v.idx = days();
+    const at = s => v.idx.map(i => s[i - a]);
+    const end = k => whole ? D.end[k] : m[k][m[k].length - 1], deep = k => whole ? D.worst[k] : worst(m[k]);
+    v.note = PAST;
+    if (layer === 'usd') {
+      v.lines.push(['pl-held', at(m.held)], ['pl-rule', at(m.rule)]);
+      v.base = 100;
+      v.title = `$100 in ${sym} since ${whole ? fmtMonth(day(D.since)) : fmt(day(D.start, a))}`;
+      v.key = [['k-rule', `The rule <b>${usd(end('rule'))}</b>, worst fall ${pct(deep('rule'))}`], ['k-held', `Just held <b>${usd(end('held'))}</b>, worst fall ${pct(deep('held'))}`]];
+      v.tip = k => `${fmt(day(D.start, v.idx[k]))}<br>The rule <b>${usd(m.rule[v.idx[k] - a])}</b> &middot; Just held <b>${usd(m.held[v.idx[k] - a])}</b>`;
+    } else {
+      const f = {rule: falls(m.rule), held: falls(m.held)};
+      v.lines.push(['pl-held', at(f.held)], ['pl-rule', at(f.rule)]);
+      v.base = 0;
+      v.title = `Fall from the highest point${since}`;
+      v.key = [['k-rule', `The rule, worst <b>${pct(deep('rule'))}</b>`], ['k-held', `Just held, worst <b>${pct(deep('held'))}</b>`]];
+      v.tip = k => `${fmt(day(D.start, v.idx[k]))}<br>The rule <b>${pct(f.rule[v.idx[k] - a])}</b> &middot; Just held <b>${pct(f.held[v.idx[k] - a])}</b>`;
+    }
+  } else {
+    const w = all ? D.vs.all : D.vs.year.slice(-win), first = 1 + w[0] / 100, vals = w.map(x => (1 + x / 100) / first);
+    v.idx = w.map((_, k) => n - 1 - (all ? 7 : 1) * (w.length - 1 - k));
+    v.lines.push(['pl-rule', vals]);
+    v.base = 1;
+    const chg = (vals[vals.length - 1] - 1) * 100;
+    v.title = `${sym} vs ${refName}${all ? ` since ${fmtMonth(day(D.start, v.idx[0]))}` : `, last ${w.length} days`} <span class="${tone(chg)}">${pct(chg)}</span>`;
+    v.note = `Above the dashed line: ${sym} did better.`;
+    v.tip = k => `${fmt(day(D.start, v.idx[k]))} &middot; <b>${pct((vals[k] - 1) * 100)}</b> against ${refName}`;
+  }
+  if (v.log) v.note += LOG;
+  return v;
+}
+
+/* the IN stretch around day i, with its result after costs (a finished one pays both switches, an open one only the first) */
+function stretch(on, i) {
+  if (!on(i)) return null;
+  let a = i, b = i;
+  while (a > 0 && on(a - 1)) a--;
+  while (b < n && on(b)) b++;
+  const open = b === n;
+  return {a, b: open ? null : b, r: (c[open ? n - 1 : b] / c[a] * (1 - D.cost) ** (open ? 1 : 2) - 1) * 100};
+}
+
+function shade(v) {
+  const a = v.idx[0], span = Math.max(1, n - 1 - a);
+  let out = '';
+  for (let i = a; i < n; i++) {
+    if (!v.on(i)) continue;
+    let j = i;
+    while (j + 1 < n && v.on(j + 1)) j++;
+    const x0 = (i - a) / span * W, x1 = (Math.min(j + 1, n - 1) - a) / span * W;
+    out += `<rect class="band" x="${x0.toFixed(1)}" y="0" width="${Math.max(1.5, x1 - x0).toFixed(1)}" height="${H}"/>`;
+    i = j;
+  }
+  return out;
+}
+
+const hide = scrub(plot, () => view.idx.length, k => ({y: view.y(view.main[k]), html: view.tip(k)}));
+function draw() {
+  hide();
+  const v = view = build();
+  const scale = x => x === null ? null : v.log ? Math.log(x) : x;
+  const flat = v.lines.flatMap(l => l[1]).concat(v.base === null ? [] : [v.base]).filter(x => x !== null).map(scale);
+  let lo = Infinity, hi = -Infinity;
+  flat.forEach(x => { lo = Math.min(lo, x); hi = Math.max(hi, x); });
+  const pad = ((hi - lo) || Math.abs(hi) * .1 || 1) * .06;
+  lo -= pad; hi += pad;
+  v.main = v.lines[v.lines.length - 1][1];
+  v.y = x => (hi - scale(x)) / (hi - lo);
+  const y0 = v.base === null ? '' : `<line class="g-zero" x1="0" x2="${W}" y1="${(v.y(v.base) * H).toFixed(1)}" y2="${(v.y(v.base) * H).toFixed(1)}"/>`;
+  svg.innerHTML = shade(v) + y0 + v.lines.map(l => `<path class="${l[0]}" d="${path(l[1].map(scale), lo, hi)}"/>`).join('');
+  title.innerHTML = v.title;
+  key.innerHTML = (v.key || []).map(k => `<li class="${k[0]}"><i></i><span>${k[1]}</span></li>`).join('');
+  key.hidden = !v.key;
+  note.textContent = v.note;
+  lab.hidden = layer !== 'avg';
+  svg.setAttribute('aria-label', `${title.textContent}. ${key.textContent} ${v.note}`);
+}
+function buttons(name, pick) {
+  const all = $$(`[data-${name}]`, box);
+  all[0].parentElement.hidden = false;
+  all.forEach(b => b.addEventListener('click', () => {
+    all.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    pick(b.dataset[name]);
+    draw();
+  }));
+}
+buttons('w', w => { win = w; });
+buttons('l', l => { layer = l; });
+/* a slow average must stay longer than the fast one: the other choice moves instead of an error */
+function pair(changed) {
+  const f = +selF.value, s = +selS.value;
+  if (f >= s) {
+    if (changed === selF) selS.value = [...selS.options].map(o => +o.value).find(x => x > f);
+    else selF.value = [...selF.options].map(o => +o.value).filter(x => x < s).pop();
+  }
+  draw();
+}
+selF.addEventListener('change', () => pair(selF));
+selS.addEventListener('change', () => pair(selS));
+draw();
+})();
+
 /* ===== 30_board.js ===== */
 /* /board only: search, filters, table sorting and the tiles/table toggle. All 49 coins are already in the HTML; this hides and re-orders them. */
 (() => {
