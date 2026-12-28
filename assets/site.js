@@ -77,19 +77,34 @@ function matchCoins(query, list) {
 }
 const notOnList = n => `We follow ${n} coins. This one is not on the list.`;
 
-/* ---------- search box with typeahead ---------- */
+/* ---------- coin picker: a tap shows every coin we follow, typing narrows the list ----------
+   Viktor, 2026-12-28: "type your coin, but we only have 49; pick your coin from our list". Nobody should have to guess
+   which coins we follow. On a phone the first tap opens the list without the keyboard, which would cover it; a second
+   tap on the field brings the keyboard. */
+const COLS = 7;
 function initSearch(form, onPick) {
   const input = $('input', form), list = $('.sugg', form), miss = $('.s-miss', form);
-  let coins = null, items = [], active = -1;
+  const touch = matchMedia('(pointer:coarse)').matches;
+  let coins = null, items = [], active = -1, all = false, wantKeys = false;
   const pillHTML = c => `<span class="pill pill-${c.st}">${c.st === 'in' ? 'IN' : 'OUT'}</span>`;
   function paint() {
-    list.innerHTML = items.map((c, i) => `<li role="option" id="${input.id}-o${i}" data-i="${i}" aria-selected="${i === active}"><img src="${ROOT}assets/icons/${c.s.toLowerCase()}.svg" alt="" width="28" height="28"><span class="o-id"><b>${esc(c.n)}</b><small>${c.s}</small></span>${pillHTML(c)}</li>`).join('');
+    list.classList.toggle('sugg-all', all && items.length > 0);
+    if (all) list.innerHTML = items.map((c, i) => `<li role="option" id="${input.id}-o${i}" data-i="${i}" class="is-${c.st}" aria-selected="${i === active}" aria-label="${esc(c.n)}, ${c.st === 'in' ? 'IN' : 'OUT'}"><img src="${ROOT}assets/icons/${c.s.toLowerCase()}.svg" alt="" width="32" height="32"><b>${c.s}</b></li>`).join('')
+      + '<li class="sg-key" aria-hidden="true"><i class="is-in"></i>IN <i></i>OUT</li>';
+    else list.innerHTML = items.map((c, i) => `<li role="option" id="${input.id}-o${i}" data-i="${i}" aria-selected="${i === active}"><img src="${ROOT}assets/icons/${c.s.toLowerCase()}.svg" alt="" width="28" height="28"><span class="o-id"><b>${esc(c.n)}</b><small>${c.s}</small></span>${pillHTML(c)}</li>`).join('');
     list.hidden = !items.length;
     input.setAttribute('aria-expanded', items.length ? 'true' : 'false');
     if (active >= 0) input.setAttribute('aria-activedescendant', `${input.id}-o${active}`);
     else input.removeAttribute('aria-activedescendant');
   }
-  function close() { items = []; active = -1; paint(); }
+  function close() { items = []; active = -1; all = false; paint(); }
+  function showAll() {
+    miss.hidden = true;
+    all = true;
+    items = [...coins].sort((a, b) => (a.r || 999) - (b.r || 999));
+    active = -1;
+    paint();
+  }
   function showMiss() {
     close();
     miss.textContent = notOnList(coins.length);
@@ -98,6 +113,8 @@ function initSearch(form, onPick) {
   function refresh() {
     miss.hidden = true;
     if (!coins) return;
+    if (!input.value.trim()) { showAll(); return; }
+    all = false;
     items = matchCoins(input.value, coins).slice(0, 6);
     active = items.length ? 0 : -1;
     paint();
@@ -105,11 +122,21 @@ function initSearch(form, onPick) {
   }
   function pick(c) { close(); miss.hidden = true; input.blur(); onPick(c); }
   const ready = () => loadCoins().then(list => { coins = list.coins; }).catch(() => {});
-  input.addEventListener('focus', ready, {once: true});
+  const open = () => { if (coins) showAll(); else ready().then(() => { if (coins && document.activeElement === input) showAll(); }); };
+  input.addEventListener('pointerdown', () => {
+    if (!touch) return;
+    if (list.hidden && miss.hidden) input.readOnly = true;
+    else if (input.readOnly) { input.readOnly = false; wantKeys = true; }
+  });
+  input.addEventListener('focus', () => { input.select(); open(); });
+  input.addEventListener('click', () => {
+    if (wantKeys) { wantKeys = false; input.blur(); input.focus(); }     // iOS brings the keyboard only on a new focus
+    else if (list.hidden && miss.hidden) open();
+  });
   input.addEventListener('input', () => { if (coins) refresh(); else ready().then(refresh); });
   input.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown' && items.length) { e.preventDefault(); active = (active + 1) % items.length; paint(); }
-    else if (e.key === 'ArrowUp' && items.length) { e.preventDefault(); active = (active - 1 + items.length) % items.length; paint(); }
+    const n = items.length, step = {ArrowDown: all ? COLS : 1, ArrowUp: all ? -COLS : -1, ArrowRight: all ? 1 : 0, ArrowLeft: all ? -1 : 0}[e.key];
+    if (step && n) { e.preventDefault(); active = active < 0 ? (step > 0 ? 0 : n - 1) : (active + step + n) % n; paint(); }
     else if (e.key === 'Escape') { close(); miss.hidden = true; }
   });
   list.addEventListener('mousedown', e => e.preventDefault());

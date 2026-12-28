@@ -81,6 +81,20 @@ a{color:var(--violet-dark)}
 .sugg li{display:flex;align-items:center;gap:10px;min-height:50px;padding:4px 10px;border-radius:10px;cursor:pointer}
 .sugg li[aria-selected="true"],.sugg li:hover{background:var(--band)}
 .sugg img{width:28px;height:28px;border-radius:50%}
+/* every coin at once: 7 by 7 */
+.sugg-all{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 0;padding:8px 6px;max-height:min(76vh,620px);overflow-y:auto;overscroll-behavior:contain}
+.sugg-all[hidden]{display:none}
+.sugg-all li{flex-direction:column;justify-content:center;gap:7px;min-height:62px;padding:7px 0 5px}
+.sugg-all img{width:32px;height:32px;background:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px #d5d9e2}
+.sugg-all .is-in img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--in)}
+.sugg-all b{font-size:11px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.sugg-all .sg-key{grid-column:1/-1;flex-direction:row;gap:6px;min-height:0;padding:8px 0 4px;font-size:12px;font-weight:700;color:var(--muted);cursor:default}
+.sugg-all .sg-key:hover{background:none}
+.sg-key i{width:10px;height:10px;border-radius:50%;background:#d5d9e2;margin-left:8px}
+.sg-key i.is-in{background:var(--in)}
+.s-down{flex:none;width:20px;height:20px;color:var(--muted);transition:transform .15s ease}
+.search:focus-within .s-down{transform:rotate(180deg)}
+@media (hover:hover) and (min-width:960px){.s-down{display:none}}
 .o-id{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
 .o-id b{font-size:15px;font-weight:700}
 .o-id small{font-size:12px;font-weight:600;color:var(--muted)}
