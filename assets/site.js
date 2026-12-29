@@ -494,7 +494,7 @@ function build() {
       const f = average(+selF.value), s = average(+selS.value), m = money(start, on).rule;
       v.lines.unshift(['pl-slow', v.idx.map(i => s[i])], ['pl-rule', v.idx.map(i => f[i])]);
       v.title = `${sym} and two averages${since}`;
-      v.note = !ours() ? `$100 since ${fmtMonth(day(D.since))}: ${selF.value}/${selS.value} made ${usd(m[m.length - 1])} (worst fall ${pct(worst(m))}), ` +
+      v.note = !ours() ? `${any ? `Shaded: IN with ${selF.value}/${selS.value}. ` : ''}$100 since ${fmtMonth(day(D.since))}: ${selF.value}/${selS.value} made ${usd(m[m.length - 1])} (worst fall ${pct(worst(m))}), ` +
           `our ${D.fast}/${D.slow} ${usd(D.end.rule)} (${pct(D.worst.rule)}). Some pair always looks best afterwards. Past test, after costs.`
         : any ? `Shaded: IN, the ${D.fast}-day average is above the ${D.slow}-day.` : `OUT the whole time: the ${D.fast}-day average stayed below the ${D.slow}-day.`;
     } else {
