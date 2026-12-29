@@ -6,7 +6,7 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Mon, 28 Dec 2026 22:57:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 07:36:00 GMT</lastBuildDate>
   <ttl>360</ttl>
   <item>
     <title>UNI moved IN at the Dec 27 close</title>
@@ -154,20 +154,6 @@
     <guid isPermaLink="false">sigtide-switch-QNT-2026-10-31-out</guid>
     <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
     <description>QNT moved OUT at the Oct 31 close ($201.11). Its IN stretch since Aug 26: +217% after costs. Same days: Bitcoin −1.8%, the average coin (rebalanced daily) +14%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>NEAR moved OUT at the Oct 29 close</title>
-    <link>https://sigtide.com/coins/near/</link>
-    <guid isPermaLink="false">sigtide-switch-NEAR-2026-10-29-out</guid>
-    <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-    <description>NEAR moved OUT at the Oct 29 close ($4.06). Its IN stretch since Aug 24: +107% after costs. Same days: Bitcoin −1.3%, the average coin (rebalanced daily) +8.9%. Not real money. Not advice.</description>
-  </item>
-  <item>
-    <title>WLD moved OUT at the Oct 29 close</title>
-    <link>https://sigtide.com/coins/wld/</link>
-    <guid isPermaLink="false">sigtide-switch-WLD-2026-10-29-out</guid>
-    <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
-    <description>WLD moved OUT at the Oct 29 close ($0.3819). Its IN stretch since Aug 21: −5.0% after costs. Same days: Bitcoin −0.4%, the average coin (rebalanced daily) +9.6%. Not real money. Not advice.</description>
   </item>
 </channel>
 </rss>
