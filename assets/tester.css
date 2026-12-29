@@ -25,8 +25,12 @@
 .t-win{display:flex;padding:4px;border-radius:23px;background:var(--field2)}
 #tester .t-win>*{display:inline-flex;align-items:center;height:38px;padding:0 12px;border-radius:19px;color:#fff;font-size:14px;font-weight:700}
 #tester .t-win [aria-pressed=true],#tester .t-win .is-on{background:#fff;color:var(--ink)}
-.t-race{margin-top:10px;height:clamp(200px,34vw,340px)}.t-race canvas,.t-race svg{display:block;width:100%;height:100%}
+.t-race{position:relative;margin-top:10px;height:clamp(200px,34vw,340px);touch-action:pan-y}.t-race canvas,.t-race svg{display:block;width:100%;height:100%}
 .t-race path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.t-cross{position:absolute;top:14px;bottom:26px;width:1px;background:rgba(255,255,255,.7);pointer-events:none}
+.t-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--field);pointer-events:none}.t-dot.is-me{background:var(--sun)}
+.t-tip{position:absolute;top:0;z-index:2;display:grid;transform:translateX(-50%);padding:6px 10px;border-radius:10px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;line-height:1.4;white-space:nowrap;pointer-events:none}.t-tip b{font-weight:800}.t-tip .is-me{color:var(--sun)}
+.t-scale{margin-top:2px;font-size:12px;font-weight:600;line-height:1.4;color:rgba(255,255,255,.86)}
 .t-nums{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 32px;margin-top:8px}
 .t-nums b{display:block;margin-top:5px;font-size:clamp(38px,11vw,60px);line-height:1;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
 .t-mine b{color:var(--sun)}.t-held b{font-size:clamp(25px,7vw,36px)}
@@ -50,11 +54,17 @@
 #tester .t-wall [aria-pressed=true]{background:var(--band)}#tester .t-wall :disabled{opacity:.32;cursor:default}
 .t-eras,.t-rank{list-style:none;margin:20px 0 0;padding:0;max-width:760px}
 .t-eras li,.t-rank li{display:grid;grid-template-columns:104px minmax(0,1fr) 82px;align-items:center;gap:10px;min-height:38px;font-size:15px;font-weight:700}
-.t-eras i,.t-rank i{display:block;height:22px;border-radius:7px;background:#e8e4f6;overflow:hidden}
+.t-eh{margin-top:24px;font-size:16px;font-weight:800;line-height:1.3}.t-eh+.t-eras{margin-top:8px}
+.t-eras i,.t-rank i{position:relative;display:block;height:22px;border-radius:7px;background:#e8e4f6;overflow:hidden}
 .t-eras u,.t-rank u{display:block;height:100%;border-radius:7px;background:var(--in);transition:width .5s ease}
 .t-eras b,.t-rank b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
 #tester .t-rank button{min-height:42px;font-weight:700;text-align:left}
 .t-rank u{background:#c9bffa}.t-rank .is-me u{background:var(--field)}.t-rank .is-me button,.t-rank .is-me span{font-weight:800}.t-rank .is-ho u{background:#8d88a3}
+/* the ranking's scale: a line across every bar at the sum the test begins with */
+.t-rank i{overflow:visible}
+.t-rank s{position:absolute;top:-3px;bottom:-3px;left:min(var(--at),calc(100% - 2px));width:2px;background:var(--ink)}
+#tester .t-rank .t-rh{min-height:18px;font-size:12.5px;color:var(--muted)}.t-rh em{position:relative;height:18px;font-style:normal}.t-rh em span{position:absolute;left:clamp(28px,var(--at),calc(100% - 28px));transform:translateX(-50%)}
+.t-rank small{font-size:12.5px;font-weight:600;text-align:right;color:var(--muted);white-space:nowrap}
 .t-how ul{margin:14px 0 0;padding:0;list-style:none;max-width:46em}.t-how li{padding:11px 0;border-top:1px solid var(--line);line-height:1.5}.t-how li:first-child{border-top:0}
 .t-ours{margin-top:36px;padding:32px 0 34px;background:var(--band)}
 .t-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}

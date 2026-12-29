@@ -145,10 +145,6 @@ a{color:var(--violet-dark)}
 
 /* small charts */
 .spark path{stroke:var(--violet);stroke-width:2;vector-effect:non-scaling-stroke}
-.ribbon{display:flex;gap:2px;height:20px;border-radius:6px;overflow:hidden}
-.ribbon i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.05em;line-height:1;min-width:2px}
-.r-in{background:var(--in);color:var(--ink)}
-.r-out{background:#dfe3ea;color:var(--out-text)}
 /* The grey of an OUT dot. The site draws no dots since 2026-12-28, but three scripts read this rule: the X card and the
    brand images (engine: export_share_card.py, build_brand.py) and the clips (clips/build_clips.py). build.py checks it. */
 .dots i{background:#dfe3ea}
@@ -276,17 +272,31 @@ details[open]>summary .qa-ic{transform:rotate(45deg)}
 /* Coin page only. One stacked column on a phone, two columns from 960 px. */
 
 /* #answer: nothing below it may print words above the 844 px line on a phone (see min-height and .plot height) */
-.sec-first{padding-top:12px;padding-bottom:0;min-height:524px}
+.sec-first{padding-top:12px;padding-bottom:0}
+body[data-page="coin"] .sec-first{min-height:524px}
 
 /* #chart */
 #chart{padding-top:24px}
 .chart-box{position:relative}
-.plot{position:relative;height:244px;margin-right:6px;touch-action:pan-y}
+.plot{position:relative;height:250px;margin-right:6px;touch-action:pan-y}
 .plot-svg{display:block;width:100%;height:100%;overflow:visible}
 .band{fill:var(--in);fill-opacity:.17}
 .price{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .now-dot{position:absolute;right:-6px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--violet);border:2.5px solid #fff;box-shadow:0 0 0 1px rgba(23,20,43,.14)}
-.chart-box .ribbon{margin:4px 6px 0 0}
+/* what a chart says without a touch: months under it (.ax, grid lines .tk), the highest price with its day (.hi), the last
+   price (.lastp), and each IN part's result in the strip on top (.bt). A result wider than its part wraps out of sight. */
+.tk{stroke:#e6e1f5;stroke-width:1;vector-effect:non-scaling-stroke}
+.ax{position:relative;height:18px;margin:4px 6px 0 0;font-size:12px;font-weight:600;line-height:18px;color:var(--muted)}
+.ax span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.bt{position:absolute;top:2px;display:flex;flex-wrap:wrap;justify-content:center;height:18px;overflow:hidden;font-size:12px;line-height:18px;white-space:nowrap;pointer-events:none}
+.bt i{width:1px;height:18px}
+.bt b{padding:0 1px;font-weight:800}
+.hi,.lastp{position:absolute;margin:0;font-size:12.5px;line-height:17px;white-space:nowrap;color:var(--ink);text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none}
+.hi{margin-top:-6px;transform:translate(-50%,-100%)}
+.hi b,.lastp b{font-weight:800}
+.hi-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #fff;pointer-events:none}
+.lastp{right:0}
+.is-read .hi,.is-read .hi-dot,.is-read .lastp,.is-read .bt{visibility:hidden}
 .plot .cross{position:absolute;top:0;bottom:0;width:1px;background:var(--ink);opacity:.45;pointer-events:none}
 .plot .hd{position:absolute;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);pointer-events:none}
 .plot .tip{position:absolute;top:6px;transform:translateX(-50%);padding:6px 9px;border-radius:9px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.3;white-space:nowrap;pointer-events:none}
@@ -344,7 +354,7 @@ details[open]>summary .qa-ic{transform:rotate(45deg)}
 
 /* wide screen */
 @media (min-width:960px){
-  .sec-first{min-height:0;padding-bottom:26px}
+  .sec-first,body[data-page="coin"] .sec-first{min-height:0;padding-bottom:26px}
   .pair-top{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);padding-top:14px}
   #chart{padding-top:10px}
   .plot{height:330px}
@@ -377,7 +387,7 @@ body[data-page="coin"] .a-px{grid-column:2;grid-row:2;align-self:start;display:f
 body[data-page="coin"] .a-px b{font-size:15.5px}
 body[data-page="coin"] .vsw{grid-column:3;grid-row:1/3;align-self:center}
 @media (max-width:959px){
-  #v-pro:checked~* .sec-first{min-height:0}
+  body[data-page="coin"] #v-pro:checked~* .sec-first{min-height:0}
   #v-pro:checked~* .a-mean,#v-pro:checked~* .a-change,#v-pro:checked~* .a-100,#v-pro:checked~* .join-card{display:none}
   #v-pro:checked~* .a-tile{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;padding:9px 14px}
   #v-pro:checked~* .a-big{font-size:19px;letter-spacing:-.02em}
@@ -409,11 +419,12 @@ body[data-page="coin"] .vsw{grid-column:3;grid-row:1/3;align-self:center}
 .gb{position:relative;min-width:0;padding:14px 14px 12px;border-radius:16px;background:var(--band)}
 .gb-h{font-size:15px;line-height:1.35}
 .gb-h b,.gb-h span{font-weight:800}
-.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:12px}
-.mo li{aspect-ratio:1;border-radius:6px;cursor:default;outline-offset:2px}
+.mo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:10px}
+.mo li{padding:5px 0 6px;border-radius:9px;text-align:center;line-height:1.25;white-space:nowrap;cursor:default;outline-offset:2px}
+.mo small{display:block;font-size:12px;font-weight:600}
+.mo b{display:block;font-size:13px;font-weight:800;letter-spacing:-.02em}
 .mo .mo-up{background:rgba(16,179,163,var(--a))}.mo .mo-dn{background:rgba(255,106,92,var(--a))}
 .mo li:focus-visible{outline:2px solid var(--violet)}
-.mo-ax{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;font-weight:600;color:var(--muted)}
 .gb-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-bottom:-8px;color:var(--violet-dark);font-size:14.5px;font-weight:700;text-decoration:none}
 .gb-more .ic{width:16px;height:16px}
 
@@ -424,7 +435,9 @@ body[data-page="coin"] .vsw{grid-column:3;grid-row:1/3;align-self:center}
 .px-win button,.px-lay button{min-height:42px;padding:0 4px;border:0;border-radius:11px;background:none;font-size:14.5px;font-weight:700;color:var(--muted);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .px-win button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,20,43,.14)}
 .px-lay button[aria-pressed="true"]{background:var(--violet);color:#fff}
-.px-plot{height:244px}
+.px-plot{height:242px}
+.px-marks{position:absolute;inset:0;pointer-events:none}
+.px-ax{margin-right:0}
 .px-cap{margin-top:12px}
 .px-cap h2{font-size:16px;font-weight:800;line-height:1.35}
 .px-cap h2 span{white-space:nowrap}
@@ -440,6 +453,11 @@ body[data-page="coin"] .vsw{grid-column:3;grid-row:1/3;align-self:center}
 @media (min-width:960px){
   #glance{max-width:1120px;margin:0 auto}
   .gl{grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* the three blocks are as tall as the tallest: the chart and the months fill theirs */
+  .gb{display:flex;flex-direction:column}
+  .gb .pc-sm,.gb .mo{flex:1 1 auto}
+  .mo{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mo li{display:flex;flex-direction:column;justify-content:center}
   .px-plot{height:330px}
 }
 
@@ -844,31 +862,34 @@ body[data-page="record"] .rc-note{margin-top:10px}
 .fl-pill.is-in{background:var(--in-tile);color:var(--in-text)}
 .fl-pill.is-out{background:var(--out-tile);color:var(--out-text)}
 .fl-d{grid-area:date;font-size:15px}
-.fl-n{grid-area:n;font-size:15px;white-space:nowrap}
-.fl-bar{grid-area:bar;height:8px;border-radius:99px;background:var(--band);overflow:hidden}
-.fl-bar i{display:block;height:100%;border-radius:99px;background:var(--violet)}
-.fl-row:first-child .fl-bar i{background:var(--in)}
+.fl-d small{margin-left:4px;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.fl-n{grid-area:n;font-size:15px;white-space:nowrap;text-align:right}
+.fl-row.is-now{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;background:var(--band)}
+.fl-row.is-now+.fl-row{border-top-color:transparent}
+.fl-bar{grid-area:bar;position:relative;height:12px}
+.fl-bar i{position:absolute;top:1px;bottom:1px;border-radius:3px}
+.fl-bar .is-up{background:var(--in)}.fl-bar .is-dn{background:var(--fall)}
+.fl-bar u{position:absolute;top:-2px;bottom:-2px;width:1.5px;margin-left:-.75px;background:var(--ink);opacity:.45}
 
 .rs-gauge{position:relative;display:flex;height:12px;margin-top:16px;border-radius:99px;overflow:visible;max-width:560px}
 .rs-z{height:100%}
-.rs-z-cold{width:30%;background:#dbeafe;border-radius:99px 0 0 99px}
-.rs-z-mid{width:40%;background:var(--band)}
-.rs-z-hot{width:30%;background:#ffe4e0;border-radius:0 99px 99px 0}
+.rs-z-cold{width:30%;background:#a9c9fb;border-radius:99px 0 0 99px}
+.rs-z-mid{width:40%;background:linear-gradient(90deg,#a9c9fb,#f1eff7 50%,#ffa79d)}
+.rs-z-hot{width:30%;background:#ffa79d;border-radius:0 99px 99px 0}
 .rs-gauge i{position:absolute;top:-5px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--ink)}
 .rs-scale{display:flex;justify-content:space-between;max-width:560px;margin-top:6px;font-size:12.5px;color:var(--muted)}
 .rs-past{font-size:16px;font-weight:700}
 .rs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
-.rs-chip{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 10px;border-radius:14px;color:var(--ink);text-decoration:none;border:1.5px solid transparent}
-.rs-chip.is-in{background:var(--in-tile)}
-.rs-chip.is-out{background:var(--out-tile)}
-.rs-chip.at-hot{border-color:#ffb4a9}
-.rs-chip.at-cold{border-color:#93c5fd}
-.rs-chip img{width:24px;height:24px}
+/* the tile's colour is the coin's RSI, from page_rsi.heat(); a teal ring round the icon is IN, as everywhere on the site */
+.rs-chip{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 9px;border-radius:14px;color:var(--ink);text-decoration:none}
+.rs-chip img{width:24px;height:24px;border-radius:50%;background:#fff}
+.rs-chip.is-in img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--in)}
 .rs-sym{flex:1;min-width:0;font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
 .rs-chip b{font-size:16px}
 .rs-key{display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;font-weight:700}
-.rs-key.is-in{background:var(--in-tile);color:var(--in-text)}
-.rs-key.is-out{background:var(--out-tile);color:var(--out-text)}
+.rs-key.is-hot{background:#ffa79d;color:var(--ink)}
+.rs-key.is-cold{background:#a9c9fb;color:var(--ink)}
+.rs-key.is-ring{width:15px;height:15px;padding:0;vertical-align:-2px;border:2.5px solid var(--in);background:#fff}
 
 /* the research note: a long read */
 .note{padding-top:36px;padding-bottom:48px}
@@ -893,7 +914,7 @@ body[data-page="record"] .rc-note{margin-top:10px}
 @media (min-width:700px){
   .fl-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .fl-row{grid-template-columns:90px 150px 1fr 90px;grid-template-areas:"pill date bar n"}
+  .fl-row{grid-template-columns:90px 205px 1fr 70px;grid-template-areas:"pill date bar n"}
   .fl-n{text-align:right}
 }
 @media (min-width:960px){

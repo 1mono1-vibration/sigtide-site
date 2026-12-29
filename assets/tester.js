@@ -337,9 +337,23 @@ function race(r, b, still) {
     g.textAlign = 'left'; for (const [s, c, y, n] of [[ho, '#fff', y2, 'Holding'], [me, '#ffc542', y1, 'Idea']]) { g.fillStyle = c; g.font = font(800, 15); g.fillText(usd(s[e]), x + 10, y + 2); g.font = font(600, 12); g.fillText(n, x + 10, y + 16); }
     $('t-me').textContent = usd(me[e]); $('t-ho').textContent = usd(ho[e]);
   };
-  if (still || calm()) return draw(1);
-  const s0 = performance.now(), tick = t => { const q = Math.min(1, Math.max(0, (t - s0) / 1700)); draw(q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2); if (q < 1) anim = requestAnimationFrame(tick); }; anim = requestAnimationFrame(tick);
+  shut(); drawn = {N, X, Y, me, ho, t0, W, left: 2, right: W - R, done: false, end() { cancelAnimationFrame(anim); draw(1); this.done = true; }};
+  $('t-scale').textContent = `Dashed line: your ${usd(1)}. Each step up is the same percent.`;
+  if (still || calm()) return drawn.end();
+  const s0 = performance.now(), tick = t => { const q = Math.min(1, Math.max(0, (t - s0) / 1700)); draw(q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2); if (q < 1) anim = requestAnimationFrame(tick); else drawn.done = true; }; anim = requestAnimationFrame(tick);
 }
+
+/* A finger or a mouse on the race: that day, the idea and just holding. The number stays after a finger lifts (SigTide.readout). */
+let drawn = null;
+const lane = box.querySelector('.t-race'), over = ['t-cross', 't-dot is-ho', 't-dot is-me', 't-tip'].map(k => { const e = el('div', {className: k, hidden: true}); lane.append(e); return e; });
+const shut = () => over.forEach(e => { e.hidden = true; });
+window.SigTide.readout(lane, e => {
+  if (!drawn) return;
+  drawn.end(); const d = drawn, r = lane.getBoundingClientRect(), i = Math.round(Math.min(1, Math.max(0, (e.clientX - r.left - d.left) / (d.right - d.left))) * (d.N - 1)), x = d.X(i), [cross, ho, me, tip] = over;
+  over.forEach(k => { k.hidden = false; }); cross.style.left = ho.style.left = me.style.left = x + 'px'; ho.style.top = d.Y(d.ho[i]) + 'px'; me.style.top = d.Y(d.me[i]) + 'px';
+  tip.replaceChildren(el('b', {textContent: new Date(d.t0 + i * 864e5).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'})}), el('span', {className: 'is-me', textContent: `Idea ${usd(d.me[i])}`}), el('span', {textContent: `Holding ${usd(d.ho[i])}`}));
+  const half = tip.offsetWidth / 2 + 2; tip.style.left = Math.max(half, Math.min(d.W - half, x)) + 'px';
+}, shut);
 
 /* ---------- the parts of the page ---------- */
 const press = (b, on) => { b.setAttribute('aria-pressed', on); return b; };
@@ -381,9 +395,13 @@ function wall() {
 function rank() {
   const b = C.get(S.coin), c = info(S.coin); if (!b) return;
   const on = r => E.run(b, r, from(b)), list = FAMOUS.map(x => [x.title, on(x), x.id === S.rule.id ? 'is-me' : '', x]); if (!S.rule.id) list.push([S.rule.title, on(S.rule), 'is-me']);
-  if (!list[0][1]) return; const rows = list.map(([n, r, k, x]) => [n, r.end, k, x]); rows.push(['Just holding', list[0][1].hold, 'is-ho']); rows.sort((p, q) => q[1] - p[1]);
-  $('t-hrank').textContent = rows[0][2] === 'is-ho' ? `On ${c.n}, nothing did better than just holding.` : `Best on ${c.n}: ${rows[0][0]}`;
-  $('t-rank').replaceChildren(...rows.map(([n, x, k, rule]) => { const u = el('u'); u.style.width = `${Math.max(1.5, x / rows[0][1] * 100)}%`; return el('li', {className: k}, rule ? el('button', {type: 'button', textContent: n, onclick: () => { use(rule); top(); }}) : el('span', {textContent: n}), el('i', {}, u), el('b', {textContent: usd(x)})); }));
+  /* An idea that never went in kept its money, but it is not "best": it goes last, without a bar. */
+  if (!list[0][1]) return; const rows = list.map(([n, r, k, x]) => [n, r.trades ? r.end : null, k, x]); rows.push(['Just holding', list[0][1].hold, 'is-ho']); rows.sort((p, q) => (q[1] ?? -1) - (p[1] ?? -1));
+  const best = rows[0], lost = Math.round(best[1] * S.sum) < S.sum, held = best[2] === 'is-ho', most = Math.max(1, best[1]), at = 100 / most;
+  $('t-hrank').textContent = held ? `On ${c.n}, ${lost ? 'every idea lost more' : 'nothing did better'} than just holding.` : lost ? `On ${c.n}, every idea lost money.` : `Best on ${c.n}: ${best[0]}`;
+  const head = el('li', {className: 't-rh'}, el('span'), el('em', {}, el('span', {textContent: usd(1)})), el('b')); head.setAttribute('aria-hidden', 'true');
+  $('t-rank').replaceChildren(head, ...rows.map(([n, x, k, rule]) => { const u = el('u'); u.style.width = x === null ? 0 : `${Math.max(1.5, x / most * 100)}%`; return el('li', {className: k}, rule ? el('button', {type: 'button', textContent: n, onclick: () => { use(rule); top(); }}) : el('span', {textContent: n}), el('i', {}, u, el('s')), x === null ? el('small', {textContent: 'never went in'}) : el('b', {textContent: usd(x)})); }));
+  $('t-rank').style.setProperty('--at', `${at.toFixed(2)}%`);
 }
 function show(still) {
   if (!C.has(S.coin)) load(S.coin).then(() => show(still)).catch(() => note('The prices did not load. Try again in a moment.'));
@@ -426,6 +444,8 @@ let width = 0; new ResizeObserver(() => { const w = $('t-cv').clientWidth; if (w
 const linked = unpack(); box.classList.add('is-live'); if (linked) { stage(); wall(); }
 load(S.coin).then(() => {
   stage(); if (linked) rank(); let k = 0;
+  /* a canvas does not wait for the site's font: the numbers are drawn once more when it is there */
+  if (document.fonts) document.fonts.ready.then(() => { if (drawn && drawn.done) drawn.end(); });
   return Promise.all(COINS.map(c => load(c.s).then(() => { if (++k % 8 === 0 && k < COINS.length && (linked || S.rule !== FAMOUS[0])) wall(); })));
 }).then(() => { all = true; wall(); rank(); }).catch(() => note('Some prices did not load. Reload the page to try again.'));
 })();
