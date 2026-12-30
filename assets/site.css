@@ -837,14 +837,13 @@ body[data-page="record"] .rc-note{margin-top:10px}
 .m-words dd{margin:2px 0 0;font-size:16px;line-height:1.5}
 
 /* ===== 50_context.css ===== */
-/* /flip/ (Bitcoin's long trend), /rsi/ (crypto RSI today) and the research note. Same tokens as every page. */
+/* /flip/ (Bitcoin's long trend) and the research note; /rsi/ borrows .fl-wrap and .fl-p, the rest of it is in 55_rsi.css. Same tokens as every page. */
 .fl-hero{padding-top:36px;padding-bottom:36px}
 .fl-in,.fl-wrap,.note-in{max-width:880px;margin:0 auto}
 .fl-hero h1{font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
 .fl-answer{margin-top:10px;font-size:64px;line-height:1;font-weight:800;letter-spacing:-.03em}
 .fl-answer.is-in{color:var(--in-text)}
 .fl-answer.is-out{color:var(--out-text)}
-.fl-answer.rs-avg{color:var(--violet)}
 .fl-lead{margin-top:14px;font-size:18px;line-height:1.5}
 .fl-note{margin-top:8px;font-size:15px;color:var(--muted)}
 .fl-p{margin-top:12px;font-size:16.5px;line-height:1.6;max-width:720px}
@@ -875,26 +874,6 @@ body[data-page="record"] .rc-note{margin-top:10px}
 .fl-bar .is-up{background:var(--in)}.fl-bar .is-dn{background:var(--fall)}
 .fl-bar u{position:absolute;top:-2px;bottom:-2px;width:1.5px;margin-left:-.75px;background:var(--ink);opacity:.45}
 
-.rs-gauge{position:relative;display:flex;height:12px;margin-top:16px;border-radius:99px;overflow:visible;max-width:560px}
-.rs-z{height:100%}
-.rs-z-cold{width:30%;background:#a9c9fb;border-radius:99px 0 0 99px}
-.rs-z-mid{width:40%;background:linear-gradient(90deg,#a9c9fb,#f1eff7 50%,#ffa79d)}
-.rs-z-hot{width:30%;background:#ffa79d;border-radius:0 99px 99px 0}
-.rs-gauge i{position:absolute;top:-5px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--ink)}
-.rs-scale{display:flex;justify-content:space-between;max-width:560px;margin-top:6px;font-size:12.5px;color:var(--muted)}
-.rs-past{font-size:16px;font-weight:700}
-.rs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
-/* the tile's colour is the coin's RSI, from page_rsi.heat(); a teal ring round the icon is IN, as everywhere on the site */
-.rs-chip{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 9px;border-radius:14px;color:var(--ink);text-decoration:none}
-.rs-chip img{width:24px;height:24px;border-radius:50%;background:#fff}
-.rs-chip.is-in img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--in)}
-.rs-sym{flex:1;min-width:0;font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
-.rs-chip b{font-size:16px}
-.rs-key{display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;font-weight:700}
-.rs-key.is-hot{background:#ffa79d;color:var(--ink)}
-.rs-key.is-cold{background:#a9c9fb;color:var(--ink)}
-.rs-key.is-ring{width:15px;height:15px;padding:0;vertical-align:-2px;border:2.5px solid var(--in);background:#fff}
-
 /* the research note: a long read */
 .note{padding-top:36px;padding-bottom:48px}
 .note h1{font-size:30px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
@@ -917,7 +896,6 @@ body[data-page="record"] .rc-note{margin-top:10px}
 
 @media (min-width:700px){
   .fl-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .rs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .fl-row{grid-template-columns:90px 205px 1fr 70px;grid-template-areas:"pill date bar n"}
   .fl-n{text-align:right}
 }
@@ -925,8 +903,56 @@ body[data-page="record"] .rc-note{margin-top:10px}
   .fl-hero{padding-top:56px;padding-bottom:48px}
   .fl-hero h1{font-size:40px}
   .fl-answer{font-size:80px}
-  .rs-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
   .note h1{font-size:38px}
+}
+
+/* ===== 55_rsi.css ===== */
+/* /rsi/: the coins on the scale and the film of the days behind them (page_rsi.py, 55_rsi.js) */
+.rs-top{padding:34px var(--gutter) 30px}.rs-in{max-width:1088px;margin:0 auto}
+.rs-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);align-items:end;gap:14px 36px}
+.rs-top h1{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.025em}
+.rs-num{display:flex;align-items:baseline;gap:14px;margin-top:4px}.rs-num b{font-size:clamp(64px,8vw,104px);line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--violet);font-variant-numeric:tabular-nums}.rs-num span{font-size:clamp(17px,1.7vw,21px);font-weight:700}
+.rs-say{font-size:clamp(17px,1.6vw,20px);line-height:1.45;max-width:25em}.rs-say b{font-weight:800}
+.rs-map{position:relative;margin-top:18px;height:480px;border-radius:26px;overflow:hidden;background:linear-gradient(90deg,#8fb8fb 0,#a9c9fb 20%,#f1eff7 50%,#ffa79d 80%,#ff8b7e 100%)}
+.rs-side{position:absolute;top:14px;font-size:14px;font-weight:800;color:var(--ink)}.rs-side.is-left{left:18px}.rs-side.is-right{right:18px;text-align:right}.rs-side small{display:block;font-weight:600;font-size:12.5px}
+.rs-tick{position:absolute;bottom:10px;transform:translateX(-50%);font-size:12.5px;font-weight:700;color:rgba(23,20,43,.72)}
+.rs-line{position:absolute;top:0;bottom:30px;width:0;border-left:2px dashed rgba(23,20,43,.28)}
+.rs-mean{position:absolute;top:0;bottom:30px;width:3px;margin-left:-1.5px;background:var(--violet);transition:left .35s ease}.rs-mean span{position:absolute;top:12px;left:9px;padding:3px 9px;border-radius:99px;background:var(--violet);color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap}
+.rs-dot{position:absolute;left:0;top:0;width:42px;height:46px;margin:-23px 0 0 -21px;display:grid;justify-items:center;align-content:center;color:var(--ink);font:800 10.5px/1.1 var(--font);transition:transform .35s ease,opacity .3s;text-decoration:none}
+.rs-dot img{width:31px;height:31px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(23,20,43,.28)}.rs-dot:hover img,.rs-dot:focus-visible img{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--violet)}.rs-dot:hover{z-index:4}
+.rs-map.bare .rs-dot span{display:none}.rs-tip{position:absolute;z-index:5;padding:9px 13px;border-radius:13px;background:var(--ink);color:#fff;font-size:13.5px;line-height:1.45;pointer-events:none;white-space:nowrap}.rs-tip b{display:block;font-size:15px}
+.rs-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px}.rs-play{height:46px;padding:0 20px;border:0;border-radius:14px;background:var(--violet);color:#fff;font:800 15px var(--font);cursor:pointer}
+.rs-ctl input{flex:1;min-width:180px;height:30px;accent-color:var(--violet)}.rs-ctl output{min-width:108px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+/* what the map shows: the RSI, or the price a month after a fall to 30 */
+.rs-right{display:flex;flex-direction:column;gap:14px}
+.rs-tog{display:flex;align-self:flex-start;padding:4px;border-radius:99px;background:var(--band)}.rs-tog button{height:42px;padding:0 16px;border:0;border-radius:99px;background:none;font:700 14.5px var(--font);color:var(--ink);cursor:pointer}.rs-tog [aria-pressed=true]{background:var(--violet);color:#fff}
+.rs-map.is-after{background:linear-gradient(90deg,#ff8b7e 0,#ffb4ab 24%,#f4f2f9 50%,#93ddd5 76%,#3fc3b6 100%)}.rs-map.slow .rs-dot,.rs-map.is-after .rs-dot,.rs-map.is-after .rs-mean{transition-duration:.9s}.rs-dot.gone{opacity:0;pointer-events:none}
+/* the last times of the coins at the ends, in the colours of the /recap/ calendar */
+.rs-last{margin-top:34px}.rs-last h2{font-size:clamp(25px,2.6vw,32px);line-height:1.15;font-weight:800;letter-spacing:-.025em}.rs-last h2+p{margin-top:4px;font-size:16.5px;color:var(--muted)}
+.rs-was{display:grid;grid-template-columns:232px minmax(0,1fr) 92px;align-items:center;gap:20px;padding:14px 0;border-top:1px solid var(--line)}.rs-last h2+p+.rs-was{margin-top:14px;border-top:0}
+.rs-was>a{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.rs-was img{width:40px;height:40px;border-radius:50%;background:#fff}.rs-was a b{display:block;font-size:17px;line-height:1.2;font-weight:800}.rs-was small{display:block;font-size:13px;color:var(--muted)}
+.rs-was ol{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;list-style:none;padding:0;margin:0}.rs-was li{padding:9px 2px 8px;border-radius:12px;text-align:center}.rs-was li b{display:block;font-size:17px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}.rs-was li small{font-size:11px;color:var(--ink);opacity:.72}
+.rs-was>p{text-align:right}.rs-was>p b{font-size:22px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+/* the list is as wide as the map: 49 coins in seven rows of seven */
+body[data-page="rsi"] .fl-wrap{max-width:1088px}
+.rs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+/* the tile's colour is the coin's RSI, from page_rsi.heat(); a teal ring round the icon is IN, as everywhere on the site */
+.rs-chip{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 9px;border-radius:14px;color:var(--ink);text-decoration:none}
+.rs-chip img{width:24px;height:24px;border-radius:50%;background:#fff}
+.rs-chip.is-in img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--in)}
+.rs-sym{flex:1;min-width:0;font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+.rs-chip b{font-size:16px}
+.rs-key{display:inline-block;padding:0 7px;border-radius:999px;font-size:12px;font-weight:700}
+.rs-key.is-hot{background:#ffa79d;color:var(--ink)}
+.rs-key.is-cold{background:#a9c9fb;color:var(--ink)}
+.rs-key.is-ring{width:15px;height:15px;padding:0;vertical-align:-2px;border:2.5px solid var(--in);background:#fff}
+@media (min-width:700px){.rs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:960px){.rs-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:959px){.rs-head{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:349px){.rs-say{font-size:15px}}
+@media (max-width:699px){
+  .rs-top{padding-top:22px}.rs-map{height:540px}.rs-side{top:11px}.rs-side.is-left{left:14px}.rs-side.is-right{right:14px}.rs-mean,.rs-line{top:52px}.rs-mean span{display:none}.rs-ctl output{min-width:0}
+  .rs-was{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px}.rs-was ol{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 }
 
 /* ===== 60_recap.css ===== */

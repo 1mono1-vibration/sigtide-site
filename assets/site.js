@@ -877,6 +877,89 @@ if (card) {
 }
 })();
 
+/* ===== 55_rsi.js ===== */
+/* /rsi/: every coin at its own place on a scale that runs from left to right, and a film of the days behind it (page_rsi.py).
+   #rs-data: a = the average RSI of each of the 91 days, c = [coin, name, today's number, its RSI x10 on each day, its last
+   falls to 30: days ago and the change a month later x10]. The map shows the RSI, or what came a month after a fall to 30. */
+(() => {
+const F = document.getElementById('rs-map'); if (!F) return;
+const D = JSON.parse(document.getElementById('rs-data').textContent), $ = i => document.getElementById(i), ROOT = window.SigTide.ROOT, n = D.c.length, N = D.a.length - 1, T10 = 9;
+const date = back => { const t = new Date(D.to + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - back); return t.toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'}); };
+const shown = (c, d) => d === N ? c[2] : Math.round(c[3][d] / 10), pct = v => { const a = Math.abs(v), s = a >= .5 ? Math.round(a) : a.toFixed(1); return (+s ? v > 0 ? '+' : '−' : '') + (+s ? s : 0) + '%'; };
+/* the two things the map can show: at() is a coin's place on the scale on one step, top() the words above the map */
+const VIEW = {
+  rsi: {steps: N, lo: 16, hi: 82, ms: 130, play: `Watch the last ${N} days`, ticks: [20, 30, 40, 50, 60, 70, 80].map(v => [v, v]), lines: [30, 70], sides: ['Cold', 'fell a lot in 14 days', 'Hot', 'rose a lot in 14 days'],
+    at: (c, d) => c[3][d] == null ? null : c[3][d] / 10,
+    top(d) {
+      const a = D.a[d], v = D.c.filter(c => c[3][d] != null).map(c => shown(c, d)), hot = v.filter(x => x >= 70).length, cold = v.filter(x => x <= 30).length, one = (k, w) => `<b>${k || 'none'}</b> ${k < 2 ? 'is' : 'are'} ${w}`;
+      return {h: d === N ? 'Crypto RSI today' : `Crypto RSI on ${date(N - d)}`, big: a.toFixed(1), word: a < 40 ? 'on the cold side' : a > 60 ? 'on the warm side' : 'in the middle', say: `The average of ${v.length} coins: ${one(cold, 'cold')}, ${one(hot, 'hot')} and <b>${v.length - hot - cold}</b> stand in between.`, when: date(N - d), mid: [a, `Average ${a.toFixed(1)}`]};
+    },
+    tip(c, d) { const b = Math.max(0, d - 7); return `RSI ${shown(c, d)}, a week earlier ${c[3][b] == null ? 'no price' : shown(c, b)}`; }},
+  after: {steps: T10, lo: -60, hi: 60, ms: 1100, play: `Watch the last ${T10 + 1} times`, ticks: [-60, -40, -20, 0, 20, 40, 60].map(v => [v, pct(v)]), lines: [], sides: ['Lower', 'a month later', 'Higher', 'a month later'],
+    at: (c, d) => c[4][T10 - d] ? c[4][T10 - d][1] / 10 : null,
+    top(d) { const v = D.c.map(c => this.at(c, d)).filter(x => x != null), k = T10 - d; return {h: 'A month after RSI 30', big: v.filter(x => x > 0).length, word: `of ${v.length} coins stood higher`, say: D.all, when: k ? `${k} time${k > 1 ? 's' : ''} earlier` : 'The last time', mid: [0, 'Same price']}; },
+    tip(c, d) { const f = c[4][T10 - d]; return `Fell to RSI 30 on ${date(f[0])}<br>A month later: ${pct(f[1] / 10)}`; }}
+};
+const mk = (t, c, h = '') => { const e = document.createElement(t); e.className = c; e.innerHTML = h; F.append(e); return e; };
+for (const k in VIEW) { const V = VIEW[k]; V.els = [mk('div', 'rs-side is-left', `${V.sides[0]}<small>${V.sides[1]}</small>`), mk('div', 'rs-side is-right', `${V.sides[2]}<small>${V.sides[3]}</small>`)]; V.marks = [...V.lines.map(v => [v, mk('div', 'rs-line')]), ...V.ticks.map(([v, t]) => [v, mk('span', 'rs-tick', t)])]; V.els.push(...V.marks.map(m => m[1])); }
+const mean = mk('div', 'rs-mean', '<span></span>'); let view = VIEW.rsi, day = N, run = 0;
+const els = D.c.map((c, i) => {
+  const s = c[0].toLowerCase(), e = mk('a', 'rs-dot', `<img alt="" src="${ROOT}assets/icons/${s}.svg"><span>${c[0]}</span>`), off = () => { T.hidden = true; };
+  e.href = `${ROOT}coins/${s}/`; e.onpointerenter = () => tip(i); e.onpointerleave = off; e.onfocus = () => { if (e.matches(':focus-visible')) tip(i); }; e.onblur = off; return e;
+});
+const T = mk('div', 'rs-tip'); T.hidden = true;
+let K = 1, Y = [], bare = false, both_named = false, size = '', pad = 34;
+const X = (V, v) => pad + (Math.min(V.hi, Math.max(V.lo, v)) - V.lo) / (V.hi - V.lo) * (F.clientWidth - 2 * pad);
+function tip(i) {
+  const x = X(view, view.at(D.c[i], day)), y = Y[i]; T.innerHTML = `<b>${D.c[i][1]}</b>${view.tip(D.c[i], day)}`; T.hidden = false;
+  T.style.left = Math.max(6, Math.min(F.clientWidth - T.offsetWidth - 6, x - T.offsetWidth / 2)) + 'px'; T.style.top = (y > 32 + T.offsetHeight ? y - 30 - T.offsetHeight : y + 30) + 'px';
+}
+/* Every coin has one height for all the days, so it only ever moves left and right (Viktor, 2026-12-30). First the coins are
+   put on rows where none covers another in the pictures at rest, names included while there is room; then they trade and
+   move their heights until they cover each other as little as possible while the films run. Done once for a width. */
+function heights(W, H) {
+  const phone = W < 700; pad = phone ? 22 : 34; let seed = 7; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647, all = [...Array(n).keys()];
+  const days = [...Array(N + 1).keys()].map(d => [VIEW.rsi, d, 1]).concat(D.c.some(c => c[4].length) ? [...Array(T10 + 1).keys()].map(d => [VIEW.after, d, 6]) : []);
+  const x = D.c.map(c => days.map(([V, d, w]) => { const v = V.at(c, d); return v == null ? null : [X(V, v), w]; })), at = d => x.map(q => q[d] && q[d][0]), now = at(N), then = days.length > N + 1 ? at(N + 1 + T10) : null;
+  let gx, gy, top, end, near; const free = (i, y, not) => all.every(j => j === i || j === not || !near[i][j] || Math.abs(Y[j] - y) >= gy - .01);
+  const start = rest => {
+    top = 54 + 16 * K; end = H - (bare ? 30 + 16 * K : 33 + 21.5 * K); gx = (bare ? 34 : 42) * K; gy = (bare ? 34 : 45) * K; const rows = Math.floor((end - top) / gy) + 1;
+    /* more coins side by side than there are rows: no order can help */
+    if (rest.some(q => { const s = q.filter(v => v != null).sort((a, b) => a - b); return s.some((v, i) => s[i + rows] - v < gx); })) return false;
+    near = all.map(i => all.map(j => i !== j && rest.some(q => q[i] != null && q[j] != null && Math.abs(q[i] - q[j]) < gx))); const by = near.map(q => all.filter(j => q[j]));
+    for (let k = 0; k < 60; k++) {
+      const key = all.map(i => k % 2 ? now[i] + (rnd() - .5) * gx * 2 : k ? rnd() * 9 - by[i].length : now[i]), order = [...all].sort((a, b) => key[a] - key[b]), row = Array(n).fill(-1);
+      if (order.every(i => { const ok = []; for (let r = 0; r < rows; r++) if (!by[i].some(j => row[j] === r)) ok.push(r); if (ok.length) row[i] = ok[Math.floor(rnd() * ok.length)]; return ok.length; })) { Y = row.map(r => top + r * (end - top) / Math.max(1, rows - 1)); return true; }
+    }
+  };
+  search: for (const [letters, least, rest] of [...(phone ? [] : [...(then ? [[true, .74, [now, then]]] : []), [true, .74, [now]]]), [false, .4, [now]]]) { bare = !letters; both_named = rest.length > 1; for (K = 1; K > least; K -= .05) if (start(rest)) break search; }
+  const g = 33 * K, w = x.map((p, i) => x.map((q, j) => { let s = 0; if (i !== j) p.forEach((a, d) => { if (a && q[d]) s += a[1] * Math.max(0, 1 - Math.abs(a[0] - q[d][0]) / g); }); return s; }));
+  const cost = (i, y, not) => { let s = 0; for (let j = 0; j < n; j++) { const q = Math.abs(y - Y[j]); if (j !== i && j !== not && q < g) s += w[i][j] * (1 - q / g); } return s; };
+  for (let pass = 0, more = true; pass < 10 && more; pass++) { more = false; for (const i of all) {
+    let low = cost(i, Y[i]) - .01, to = null, swap = null;
+    for (let y = top; y <= end; y += 4) { const s = cost(i, y); if (s < low && free(i, y)) { low = s; to = y; } }
+    if (to != null) { Y[i] = to; more = true; }
+    let gain = .01; for (const j of all) if (j !== i) { const s = cost(i, Y[i], j) + cost(j, Y[j], i) - cost(i, Y[j], j) - cost(j, Y[i], i); if (s > gain && free(i, Y[j], j) && free(j, Y[i], i)) { gain = s; swap = j; } }
+    if (swap != null) { [Y[i], Y[swap]] = [Y[swap], Y[i]]; more = true; }
+  } }
+}
+function draw() {
+  const W = F.clientWidth, H = F.clientHeight; if (size !== W + 'x' + H) { size = W + 'x' + H; heights(W, H); F.style.setProperty('--k', K.toFixed(2)); }
+  F.classList.toggle('bare', bare || day !== view.steps || view !== VIEW.rsi && !both_named); F.classList.toggle('is-after', view === VIEW.after);
+  D.c.forEach((c, i) => { const v = view.at(c, day), e = els[i]; e.classList.toggle('gone', v == null); if (v != null) e.style.transform = `translate(${X(view, v).toFixed(1)}px,${Y[i].toFixed(1)}px) scale(var(--k))`; });
+  for (const k in VIEW) for (const e of VIEW[k].els) e.hidden = VIEW[k] !== view;
+  const t = view.top(day); $('rs-h').textContent = t.h; $('rs-n').textContent = t.big; $('rs-w').textContent = t.word; $('rs-s').innerHTML = t.say; $('rs-date').textContent = t.when; mean.firstChild.textContent = t.mid[1];
+  for (const [v, e] of [...view.marks, [t.mid[0], mean]]) e.style.left = X(view, v) + 'px';
+}
+const play = $('rs-play'), slide = $('rs-day'), stop = () => { clearInterval(run); run = 0; play.textContent = view.play; };
+const step = d => { day = d; slide.value = d; T.hidden = true; draw(); };
+play.onclick = () => { if (run) return stop(); if (day === view.steps) step(0); play.textContent = 'Stop'; run = setInterval(() => { step(day + 1); if (day >= view.steps) stop(); }, view.ms); };
+slide.oninput = () => { if (run) stop(); step(+slide.value); };
+const both = $('rs-views');
+if (both) both.querySelectorAll('button').forEach(b => { b.onclick = () => { view = VIEW[b.dataset.v]; stop(); slide.max = view.steps; F.classList.add('slow'); step(view.steps); setTimeout(() => F.classList.remove('slow'), 1000); both.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
+addEventListener('resize', draw); draw();
+})();
+
 /* ===== 60_recap.js ===== */
 /* /recap/: the calendar of every month since 2018 and the slip it prints for the month a visitor picks (page_recap.py).
    The calendar is in the HTML; this file switches it between Bitcoin and the average coin and writes the slips from
@@ -909,9 +992,13 @@ ${rule ? `<div class="rm-g"><small>${sw.length ? `${sw.length} switch${sw.length
 }
 function go(k, over) {
   pick = k; mark();
+  const at = document.activeElement, step = at && at.dataset.go;
   for (const box of over ? [side, win] : [side]) {
+    const held = step && box.contains(at);
     box.innerHTML = slip(k) + (box === win ? '<button class="rm-x" type="button">Back to the calendar</button>' : '');
     box.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(keys[keys.indexOf(pick) + +b.dataset.go], box === win); });
+    /* an arrow pressed on a keyboard: the new slip has new buttons, the focus stays on the same one */
+    if (held) (box.querySelector(`[data-go="${step}"]:enabled`) || box.querySelector('[data-go]:enabled')).focus({preventScroll: true});
   }
   if (!over) return;
   win.querySelector('.rm-x').onclick = () => win.close(); if (!win.open) win.showModal(); win.scrollTop = 0;
