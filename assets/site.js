@@ -876,3 +876,54 @@ if (card) {
   }));
 }
 })();
+
+/* ===== 60_recap.js ===== */
+/* /recap/: the calendar of every month since 2018 and the slip it prints for the month a visitor picks (page_recap.py).
+   The calendar is in the HTML; this file switches it between Bitcoin and the average coin and writes the slips from
+   #rm-data. On a narrow screen the slip opens in a window over the calendar, so the page never moves under a finger. */
+(() => {
+const data = document.getElementById('rm-data'); if (!data) return;
+const D = JSON.parse(data.textContent), $ = i => document.getElementById(i), grid = $('rm-t'), side = $('rm-side'), win = $('rm-win'), ROOT = window.SigTide.ROOT;
+const FULL = 'January February March April May June July August September October November December'.split(' '), keys = D.m.map(x => x[0]), by = new Map(D.m.map(x => [x[0], x]));
+const num = (x, d) => { const v = +x.toFixed(d); return (v > 0 ? '+' : v < 0 ? '−' : '') + (v ? Math.abs(v).toFixed(d) : '0') + '%'; }, usd = x => '$' + Math.round(x).toLocaleString('en-US');
+const day = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'}), name = k => FULL[+k.slice(5) - 1], narrow = () => innerWidth < 940;
+/* the running month is open at first; in its first week, the month that has just ended */
+let pick = keys[keys.length - (+D.last.slice(8) < 8 ? 2 : 1)];
+
+/* the bars belong to the month: the same month always prints the same ones */
+function bars(k) {
+  let s = +k.replace('-', '') * 7919, x = 0, p = '';
+  while (x < 186) { s = s * 48271 % 2147483647; const w = 1 + s % 3; p += `M${x} 0h${w}v30h-${w}z`; x += w + 1 + (s >> 4) % 3; }
+  return `<svg viewBox="0 0 190 30" aria-hidden="true"><path d="${p}"/></svg>`;
+}
+const line = (a, b, c = '') => `<p class="${c}"><span>${a}</span><span>${b}</span></p>`;
+const coins = q => q.map(([s, v]) => `<a href="${ROOT}coins/${s.toLowerCase()}/">${line(s, num(v, 0))}</a>`).join('');
+function slip(k) {
+  const [, whole, b, a, n, up, best, worst] = by.get(k), rule = D.rule[k], i = keys.indexOf(k), sw = rule ? rule[1] : [], few = sw.length > 4 ? 3 : 4, sum = (t, v, c = '') => `<div class="rm-n ${c}"><span>${t}</span><b>${usd(1000 * (1 + v / 100))}</b></div>`;
+  return `<div class="rm-slot"><button type="button" data-go="-1" aria-label="The month before"${i ? '' : ' disabled'}>‹</button><b>${name(k).slice(0, 3)} ${k.slice(0, 4)}</b><button type="button" data-go="1" aria-label="The month after"${i < keys.length - 1 ? '' : ' disabled'}>›</button></div>
+<div class="rm-out"><div class="rm-s"><div class="rm-h"><i>SIGTIDE</i><strong>${name(k)} ${k.slice(0, 4)}</strong>${whole ? `<span>${n} coins with prices</span>` : `<span class="on">so far, to ${day(D.last)}</span>`}</div>
+<div class="rm-g">${rule ? line('Our rule*', num(rule[0], 1), 'big') : ''}${line('Bitcoin', num(b, 1), rule ? '' : 'big')}${line('Average coin', num(a, 1))}${line('Coins that rose', `${up} of ${n}`)}</div>
+<div class="rm-g"><small>Best</small>${coins(best)}<small>Worst</small>${coins(worst)}</div>
+${rule ? `<div class="rm-g"><small>${sw.length ? `${sw.length} switch${sw.length === 1 ? '' : 'es'} of the rule` : 'No switches of the rule'}</small>${sw.slice(0, few).map(([s, to, d]) => line(`${s} → ${to.toUpperCase()}`, day(d))).join('')}${sw.length > few ? line(`and ${sw.length - few} more`, '') : ''}</div>${sum('$1,000, the rule', rule[0], 'is-rule')}` : ''}${sum('$1,000 in Bitcoin', b)}
+<div class="rm-f">${D.full.includes(k) ? `<a href="${ROOT}recap/${k}/">Read ${name(k)} in full</a>` : ''}${rule ? '*practice test, no real money' : 'past prices, not advice'}${bars(k)}</div></div></div>`;
+}
+function go(k, over) {
+  pick = k; mark();
+  for (const box of over ? [side, win] : [side]) {
+    box.innerHTML = slip(k) + (box === win ? '<button class="rm-x" type="button">Back to the calendar</button>' : '');
+    box.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(keys[keys.indexOf(pick) + +b.dataset.go], box === win); });
+  }
+  if (!over) return;
+  win.querySelector('.rm-x').onclick = () => win.close(); if (!win.open) win.showModal(); win.scrollTop = 0;
+}
+const cells = [...grid.querySelectorAll('button')], mark = () => cells.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === pick));
+cells.forEach(b => { b.onclick = () => go(b.dataset.m, narrow()); });
+win.addEventListener('click', e => { if (e.target === win) win.close(); });
+/* whose month: the texts and the colours of both are in the HTML */
+const who = $('rm-who');
+who.querySelectorAll('button').forEach(b => { b.onclick = () => {
+  const k = b.dataset.w; who.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); grid.classList.toggle('is-avg', k === 'a');
+  document.querySelectorAll('#rm [data-a]').forEach(e => { e.firstChild.data = e.dataset[k]; if (e.dataset.m) e.setAttribute('aria-label', `${name(e.dataset.m)} ${e.dataset.m.slice(0, 4)}: ${e.dataset[k]}%`); });
+}; });
+go(pick, false);
+})();
