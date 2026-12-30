@@ -301,6 +301,10 @@ const copy = x => JSON.parse(JSON.stringify(x));
 let S = {rule: FAMOUS[0], coin: 'BTC', win: '2022-12-31', sum: 1000}, anim = 0, all = false;
 const C = new Map(), info = s => COINS.find(c => c.s === s), icon = s => `${ROOT}assets/icons/${s.toLowerCase()}.svg`;
 const usd = x => { const y = x * S.sum; return '$' + (y >= 1e6 ? (y / 1e6).toFixed(y >= 1e7 ? 1 : 2) + 'M' : Math.round(y).toLocaleString('en-US')); };
+/* the difference of the two numbers as they are shown, so that a reader who subtracts gets the same */
+const seen = x => { const y = x * S.sum, m = y >= 1e7 ? 1e5 : y >= 1e6 ? 1e4 : 1; return Math.round(y / m) * m; }, apart = (a, b) => Math.abs(seen(a) - seen(b)) / S.sum;
+/* and in words; page_home.py says the same for the first view */
+const ahead = (a, b) => { const d = apart(a, b), k = Math.max(a, b) / Math.min(a, b); return d ? `${a > b ? 'The idea' : 'Holding'} ended ${k >= 1.5 ? `with ${k >= 10 ? Math.round(k).toLocaleString('en-US') : k.toFixed(1)} times as much` : `${usd(d)} ahead`}.` : 'They ended level.'; };
 const pct = x => { const p = Math.round((x - 1) * 100); return p >= 1000 ? '×' + Math.round(x) : (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + '%'; };
 const from = b => S.win === '1y' ? new Date(b.t0 + (b.c.length - 366) * 864e5).toISOString().slice(0, 10) : S.win;
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -314,23 +318,32 @@ function load(s) {
   return wait.get(s);
 }
 
-/* ---------- the race: the idea against just holding ---------- */
+/* ---------- the race: the idea against just holding, in plain dollars from zero: twice as high is twice the money ---------- */
+const round = x => { const y = Math.round(x * S.sum); return '$' + (y >= 1e6 ? +(y / 1e6).toFixed(2) + 'M' : y.toLocaleString('en-US')); };
 function race(r, b, still) {
   cancelAnimationFrame(anim); const old = box.querySelector('.t-race svg'); if (old) old.remove();
   const cv = $('t-cv'); cv.hidden = false; const W = cv.clientWidth, H = cv.clientHeight, d = Math.min(3, devicePixelRatio || 1), g = cv.getContext('2d'); if (!W) return;
   cv.width = W * d; cv.height = H * d;
   const me = r.line, N = me.length, ho = me.map((_, i) => b.c[r.s + i] / b.c[r.s]), step = Math.max(1, Math.floor(N / 420));
-  let lo = 1, hi = 1; for (let i = 0; i < N; i++) { lo = Math.min(lo, me[i], ho[i]); hi = Math.max(hi, me[i], ho[i]); }
-  const a = Math.log(lo), z = Math.log(hi), pad = (z - a) * .1 || .1, R = S.sum > 9999 ? 98 : 84, T = 14, B = 26;
-  const X = i => 2 + (W - R - 2) * i / (N - 1), Y = x => T + (H - T - B) * (1 - (Math.log(x) - a + pad) / (z - a + 2 * pad)), t0 = b.t0 + r.s * 864e5, ticks = []; let last = -99;
+  let hi = 1; for (let i = 0; i < N; i++) hi = Math.max(hi, me[i], ho[i]);
+  hi *= 1.06; const R = S.sum > 9999 ? 98 : 84, T = 10, B = 24, P = H - T - B, least = hi * (H > 280 ? 48 : 34) / P, ten = 10 ** Math.floor(Math.log10(least)), unit = ten * [1, 2, 5, 10].find(m => m * ten >= least);
+  const X = i => 2 + (W - R - 2) * i / (N - 1), Y = x => T + P * (1 - x / hi), t0 = b.t0 + r.s * 864e5, ticks = []; let last = -99;
   for (let i = 1; i < N; i++) { const q = new Date(t0 + i * 864e5); if (q.getUTCDate() === 1 && (N > 500 ? q.getUTCMonth() === 0 : q.getUTCMonth() % 3 === 0) && X(i) - last > 44) { ticks.push([X(i), N > 500 ? q.getUTCFullYear() : q.toLocaleString('en', {month: 'short', timeZone: 'UTC'})]); last = X(i); } }
   const font = (w, s) => `${w} ${s}px "Plus Jakarta Sans",system-ui,sans-serif`;
   const draw = p => {
     const e = Math.max(1, Math.round((N - 1) * p)); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
     g.font = font(600, 12.5); g.fillStyle = 'rgba(255,255,255,.85)'; g.textAlign = 'center'; g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1;
     for (const [x, t] of ticks) { g.beginPath(); g.moveTo(x, T); g.lineTo(x, H - B); g.stroke(); g.fillText(t, Math.max(16, x), H - 7); }
+    g.font = font(600, 11.5); g.textAlign = 'left';
+    for (let j = 0; j * unit < hi * .985; j++) { const y = Y(j * unit); if (Math.abs(j * unit - 1) < 1e-9) continue; g.beginPath(); g.moveTo(0, y); g.lineTo(W - R + 4, y); g.stroke(); if (j) g.fillText(round(j * unit), 0, y - 5); }
+    const at = []; for (let i = 0; i < e; i += step) at.push(i); at.push(e);
+    const trace = (s, k = at) => k.forEach(i => g.lineTo(X(i), Y(s[i]))), back = [...at].reverse();
+    /* the difference: white where holding is ahead, amber where the idea is */
+    for (const [edge, c] of [[0, 'rgba(255,255,255,.17)'], [H - B, 'rgba(255,197,66,.25)']]) {
+      g.save(); g.beginPath(); trace(me); g.lineTo(X(e), edge); g.lineTo(X(0), edge); g.clip(); g.beginPath(); trace(me); trace(ho, back); g.fillStyle = c; g.fill(); g.restore();
+    }
     g.setLineDash([4, 5]); g.strokeStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.moveTo(0, Y(1)); g.lineTo(W - R + 4, Y(1)); g.stroke(); g.setLineDash([]);
-    const path = (s, c, w) => { g.beginPath(); for (let i = 0; i <= e; i += step) i ? g.lineTo(X(i), Y(s[i])) : g.moveTo(X(i), Y(s[i])); g.lineTo(X(e), Y(s[e])); g.strokeStyle = c; g.lineWidth = w; g.lineJoin = g.lineCap = 'round'; g.stroke(); };
+    const path = (s, c, w) => { g.beginPath(); trace(s); g.strokeStyle = c; g.lineWidth = w; g.lineJoin = g.lineCap = 'round'; g.stroke(); };
     path(ho, '#fff', 2.2); path(me, '#ffc542', 3.6);
     let y1 = Y(me[e]), y2 = Y(ho[e]); const x = X(e); for (const [c, y] of [['#fff', y2], ['#ffc542', y1]]) { g.beginPath(); g.arc(x, y, 5.5, 0, 7); g.fillStyle = c; g.fill(); }
     if (Math.abs(y1 - y2) < 36) { const m = (y1 + y2) / 2, s = y1 <= y2 ? -1 : 1; y1 = m + s * 18; y2 = m - s * 18; const o = Math.max(0, T + 4 - Math.min(y1, y2)) - Math.max(0, Math.max(y1, y2) - (H - B - 12)); y1 += o; y2 += o; }
@@ -338,7 +351,7 @@ function race(r, b, still) {
     $('t-me').textContent = usd(me[e]); $('t-ho').textContent = usd(ho[e]);
   };
   shut(); drawn = {N, X, Y, me, ho, t0, W, left: 2, right: W - R, done: false, end() { cancelAnimationFrame(anim); draw(1); this.done = true; }};
-  $('t-scale').textContent = `Dashed line: your ${usd(1)}. Each step up is the same percent.`;
+  $('t-scale').textContent = `Dashed line: your ${usd(1)}. Shaded: the difference.`;
   if (still || calm()) return drawn.end();
   const s0 = performance.now(), tick = t => { const q = Math.min(1, Math.max(0, (t - s0) / 1700)); draw(q < .5 ? 2 * q * q : 1 - (2 - 2 * q) ** 2 / 2); if (q < 1) anim = requestAnimationFrame(tick); else drawn.done = true; }; anim = requestAnimationFrame(tick);
 }
@@ -351,8 +364,8 @@ window.SigTide.readout(lane, e => {
   if (!drawn) return;
   drawn.end(); const d = drawn, r = lane.getBoundingClientRect(), i = Math.round(Math.min(1, Math.max(0, (e.clientX - r.left - d.left) / (d.right - d.left))) * (d.N - 1)), x = d.X(i), [cross, ho, me, tip] = over;
   over.forEach(k => { k.hidden = false; }); cross.style.left = ho.style.left = me.style.left = x + 'px'; ho.style.top = d.Y(d.ho[i]) + 'px'; me.style.top = d.Y(d.me[i]) + 'px';
-  tip.replaceChildren(el('b', {textContent: new Date(d.t0 + i * 864e5).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'})}), el('span', {className: 'is-me', textContent: `Idea ${usd(d.me[i])}`}), el('span', {textContent: `Holding ${usd(d.ho[i])}`}));
-  const half = tip.offsetWidth / 2 + 2; tip.style.left = Math.max(half, Math.min(d.W - half, x)) + 'px';
+  tip.replaceChildren(el('b', {textContent: new Date(d.t0 + i * 864e5).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'})}), el('span', {className: 'is-me', textContent: `Idea ${usd(d.me[i])}`}), el('span', {textContent: `Holding ${usd(d.ho[i])}`}), el('span', {className: 't-diff', textContent: apart(d.me[i], d.ho[i]) ? `${d.me[i] > d.ho[i] ? 'Idea' : 'Holding'} ahead by ${usd(apart(d.me[i], d.ho[i]))}` : 'No difference'}));
+  const w = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(d.W - w, x < d.W / 2 ? x + 14 : x - 14 - w)) + 'px';          // beside the finger's line, never over the two points
 }, shut);
 
 /* ---------- the parts of the page ---------- */
@@ -380,7 +393,7 @@ function stage(still) {
   $('t-with').textContent = `with ${S.rule.title}`; $('t-sum').value = S.sum; $('t-page').href = `${ROOT}coins/${c.s.toLowerCase()}/`; $('t-page').firstElementChild.textContent = `${c.n} today`;
   if (!r) return;
   $('t-me').textContent = usd(r.end); $('t-ho').textContent = usd(r.hold); $('t-cv').setAttribute('aria-label', `${usd(1)} in ${c.n}: ${usd(r.end)} with ${S.rule.title}, ${usd(r.hold)} just holding.`);
-  $('t-facts').textContent = r.trades ? `It went in ${r.trades} ${r.trades === 1 ? 'time' : 'times'}, and ${r.won} ended higher. Worst fall ${pct(1 + r.dd)}, against ${pct(1 + r.holdDd)} for holding.` : `On ${c.n} this never happened in these years.`;
+  $('t-lead').textContent = r.trades ? ahead(r.end, r.hold) : ''; $('t-facts').textContent = r.trades ? `It went in ${r.trades} ${r.trades === 1 ? 'time' : 'times'}, and ${r.won} ended higher. Worst fall ${pct(1 + r.dd)}, against ${pct(1 + r.holdDd)} for holding.` : `On ${c.n} this never happened in these years.`;
   race(r, b, still);
 }
 const verdict = q => q >= .7 ? 'Most coins agree, and that is rare.' : q >= .58 ? 'More coins say yes than no: promising, not proven.' : q >= .42 ? 'About half: closer to a coin toss than to a plan.' : 'Most coins say no.';
