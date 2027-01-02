@@ -23,7 +23,15 @@ function loadCoins() {
   });
   return coinsPromise;
 }
-const goTo = c => { location.href = `${ROOT}coins/${c.s.toLowerCase()}/`; };
+/* The secret's worlds (src/egg/worlds.js) go with the visitor from page to page in the address (?world=lab) and nowhere else: nothing
+   is kept in the browser, as /privacy/ says. inWorld() gives an address of the site the world its page is in, or takes it off. */
+const worldHere = () => { const w = new URLSearchParams(location.search).get('world'); return ['shade', 'lab', 'space'].includes(w) ? w : ''; };
+const inWorld = (url, w = worldHere()) => {
+  const u = new URL(url, location.href);
+  if (u.origin === location.origin) { if (w) u.searchParams.set('world', w); else u.searchParams.delete('world'); }
+  return u.href;
+};
+const goTo = c => { location.href = inWorld(`${ROOT}coins/${c.s.toLowerCase()}/`); };
 
 /* ---------- one matcher for every search box on the site ----------
    Each word of the query must be the coin's ticker, a word of its name, the start of either, or another name for it.
@@ -77,7 +85,7 @@ function matchCoins(query, list) {
 const notOnList = n => `We follow ${n} coins. This one is not on the list.`;
 
 /* ---------- coin picker: a tap shows every coin we follow, typing narrows the list ----------
-   Viktor, 2026-12-28: "type your coin, but we only have 49; pick your coin from our list". Nobody should have to guess
+   2026-12-28: "type your coin, but we only have 49; pick your coin from our list". Nobody should have to guess
    which coins we follow. On a phone the first tap opens the list without the keyboard, which would cover it; a second
    tap on the field brings the keyboard. */
 const COLS = 7;
@@ -263,7 +271,65 @@ function readout(el, show, hide) {
    differs from the same number in the page. */
 const even = a => { const f = Math.floor(a); return a - f === .5 ? f + f % 2 : Math.round(a); };
 
-window.SigTide = {ROOT, loadCoins, matchCoins, notOnList, initSearch, goTo, readout, even};
+/* ---------- the site's secret: a coin machine (src/egg/) ----------
+   Hidden on purpose (2026-12-31: "something hidden, an easter egg"), and nothing of it loads before it is found. Four ways in: the barcode of
+   a slip, between whose bars two eyes open now and then; "insert coin" typed as an idea on the home page (tester.js); the old arcade code
+   on a keyboard; #insert-coin in the address. */
+let eggLoad = null;
+function eggFiles() {
+  if (!eggLoad) eggLoad = new Promise((res, rej) => {
+    const c = document.createElement('link'), s = document.createElement('script');
+    let n = 0;
+    c.rel = 'stylesheet';
+    c.href = `${ROOT}assets/egg.css?v=${V}`;
+    s.src = `${ROOT}assets/egg.js?v=${V}`;
+    c.onload = s.onload = () => { if (++n === 2) res(); };
+    c.onerror = s.onerror = rej;
+    document.head.append(c, s);
+  });
+  return eggLoad;
+}
+const egg = from => eggFiles().then(() => window.SigTide.openEgg(from)).catch(() => { eggLoad = null; });
+/* A finger going down and up in one place, not a click: iPhones make no click out of a tap on something that is not a link or a button. */
+const slipFoot = e => e.target.closest && !e.target.closest('a,button,.egg,.atm') && e.target.closest('.rcpt-f,.rm-f');
+let down = null;
+document.addEventListener('pointerdown', e => { down = !e.button && slipFoot(e) ? {x: e.clientX, y: e.clientY} : null; });
+document.addEventListener('pointerup', e => {
+  const f = down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 12 && slipFoot(e);
+  const bars = f && $('.barcode,svg', f);
+  down = null;
+  if (!bars || f.busy) return;
+  f.busy = true;
+  const line = document.createElement('i');          // a red line reads the bars while the machine loads
+  line.className = 'bc-scan';
+  if (bars.matches('.barcode')) bars.append(line);
+  Promise.all([eggFiles().catch(() => {}), new Promise(r => setTimeout(r, 480))]).then(() => egg(bars)).then(() => { f.busy = false; line.remove(); });
+});
+/* the eyes: after five seconds in sight, then every quarter of a minute, three times in all */
+const eyes = new IntersectionObserver(q => q.forEach(({target: b, isIntersecting: on}) => {
+  clearTimeout(b.eyes);
+  const open = () => {
+    if ((b.seen = (b.seen || 0) + 1) > 3) return;
+    b.classList.add('is-awake');
+    setTimeout(() => b.classList.remove('is-awake'), 2900);
+    b.eyes = setTimeout(open, 15000);
+  };
+  if (on) b.eyes = setTimeout(open, 5000);
+}), {threshold: 1});
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) $$('.rcpt-f .barcode').forEach(b => eyes.observe(b));
+const CODE = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a'.split(' ');
+let played = 0;
+document.addEventListener('keydown', e => {
+  const k = e.key && e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  played = k === CODE[played] ? played + 1 : k === CODE[0] ? 1 : 0;
+  if (played === CODE.length) { played = 0; egg(); }
+});
+const coinInAddress = () => { if (location.hash === '#insert-coin') egg(); };
+addEventListener('hashchange', coinInAddress);
+
+window.SigTide = {ROOT, loadCoins, matchCoins, notOnList, initSearch, goTo, inWorld, readout, even, egg, eggFiles};
+coinInAddress();
+if (worldHere()) eggFiles().then(() => window.SigTide.eggTest.worlds()).then(W => W.arrive(worldHere())).catch(() => {});
 })();
 
 /* ===== 20_coin.js ===== */
@@ -747,7 +813,7 @@ input.addEventListener('input', render);
 form.addEventListener('submit', e => {
   e.preventDefault();
   const shown = items.filter(x => !x.tr.hidden);
-  if (shown.length === 1 && input.value.trim()) location.href = shown[0].tile.href;
+  if (shown.length === 1 && input.value.trim()) location.href = window.SigTide.inWorld(shown[0].tile.href);
   else input.blur();
 });
 
@@ -771,7 +837,7 @@ heads.forEach(th => {
 body.addEventListener('click', e => {
   if (e.target.closest('a')) return;
   const tr = e.target.closest('tr');
-  if (tr && innerWidth >= 760) location.href = $('a', tr).href;
+  if (tr && innerWidth >= 760) location.href = window.SigTide.inWorld($('a', tr).href);
 });
 
 /* tiles or table: until someone chooses, the screen width decides (in the CSS) */
@@ -892,12 +958,12 @@ const VIEW = {
     at: (c, d) => c[3][d] == null ? null : c[3][d] / 10,
     top(d) {
       const a = D.a[d], v = D.c.filter(c => c[3][d] != null).map(c => shown(c, d)), hot = v.filter(x => x >= 70).length, cold = v.filter(x => x <= 30).length, one = (k, w) => `<b>${k || 'none'}</b> ${k < 2 ? 'is' : 'are'} ${w}`;
-      return {h: d === N ? 'Crypto RSI today' : `Crypto RSI on ${date(N - d)}`, big: a.toFixed(1), word: a < 40 ? 'on the cold side' : a > 60 ? 'on the warm side' : 'in the middle', say: `The average of ${v.length} coins: ${one(cold, 'cold')}, ${one(hot, 'hot')} and <b>${v.length - hot - cold}</b> stand in between.`, when: date(N - d), mid: [a, `Average ${a.toFixed(1)}`]};
+      return {h: d === N ? 'Crypto RSI today' : `${innerWidth < 700 ? '' : 'Crypto '}RSI on ${date(N - d)}`, big: a.toFixed(1), word: a < 40 ? 'on the cold side' : a > 60 ? 'on the warm side' : 'in the middle', say: `The average of ${v.length} coins: ${one(cold, 'cold')}, ${one(hot, 'hot')} and <b>${v.length - hot - cold}</b> stand in between.`, when: date(N - d), mid: [a, `Average ${a.toFixed(1)}`]};
     },
     tip(c, d) { const b = Math.max(0, d - 7); return `RSI ${shown(c, d)}, a week earlier ${c[3][b] == null ? 'no price' : shown(c, b)}`; }},
   after: {steps: T10, lo: -60, hi: 60, ms: 1100, play: `Watch the last ${T10 + 1} times`, ticks: [-60, -40, -20, 0, 20, 40, 60].map(v => [v, pct(v)]), lines: [], sides: ['Lower', 'a month later', 'Higher', 'a month later'],
     at: (c, d) => c[4][T10 - d] ? c[4][T10 - d][1] / 10 : null,
-    top(d) { const v = D.c.map(c => this.at(c, d)).filter(x => x != null), k = T10 - d; return {h: 'A month after RSI 30', big: v.filter(x => x > 0).length, word: `of ${v.length} coins stood higher`, say: D.all, when: k ? `${k} time${k > 1 ? 's' : ''} earlier` : 'The last time', mid: [0, 'Same price']}; },
+    top(d) { const v = D.c.map(c => this.at(c, d)).filter(x => x != null), k = T10 - d; return {h: 'A month after RSI 30', big: v.filter(x => x > 0).length, word: innerWidth < 700 ? `coins higher, out of ${v.length}` : `of ${v.length} coins stood higher`, say: D.all, when: k ? `${k} time${k > 1 ? 's' : ''} earlier` : 'The last time', mid: [0, 'Same price']}; },
     tip(c, d) { const f = c[4][T10 - d]; return `Fell to RSI 30 on ${date(f[0])}<br>A month later: ${pct(f[1] / 10)}`; }}
 };
 const mk = (t, c, h = '') => { const e = document.createElement(t); e.className = c; e.innerHTML = h; F.append(e); return e; };
@@ -914,16 +980,16 @@ function tip(i) {
   const x = X(view, view.at(D.c[i], day)), y = Y[i]; T.innerHTML = `<b>${D.c[i][1]}</b>${view.tip(D.c[i], day)}`; T.hidden = false;
   T.style.left = Math.max(6, Math.min(F.clientWidth - T.offsetWidth - 6, x - T.offsetWidth / 2)) + 'px'; T.style.top = (y > 32 + T.offsetHeight ? y - 30 - T.offsetHeight : y + 30) + 'px';
 }
-/* Every coin has one height for all the days, so it only ever moves left and right (Viktor, 2026-12-30). First the coins are
+/* Every coin has one height for all the days, so it only ever moves left and right (2026-12-30). First the coins are
    put on rows where none covers another in the pictures at rest, names included while there is room; then they trade and
    move their heights until they cover each other as little as possible while the films run. Done once for a width. */
 function heights(W, H) {
-  const phone = W < 700; pad = phone ? 22 : 34; let seed = 7; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647, all = [...Array(n).keys()];
+  const phone = W < 700; pad = phone ? 17 : 34; let seed = 7; const rnd = () => (seed = seed * 48271 % 2147483647) / 2147483647, all = [...Array(n).keys()];
   const days = [...Array(N + 1).keys()].map(d => [VIEW.rsi, d, 1]).concat(D.c.some(c => c[4].length) ? [...Array(T10 + 1).keys()].map(d => [VIEW.after, d, 6]) : []);
   const x = D.c.map(c => days.map(([V, d, w]) => { const v = V.at(c, d); return v == null ? null : [X(V, v), w]; })), at = d => x.map(q => q[d] && q[d][0]), now = at(N), then = days.length > N + 1 ? at(N + 1 + T10) : null;
   let gx, gy, top, end, near; const free = (i, y, not) => all.every(j => j === i || j === not || !near[i][j] || Math.abs(Y[j] - y) >= gy - .01);
   const start = rest => {
-    top = 54 + 16 * K; end = H - (bare ? 30 + 16 * K : 33 + 21.5 * K); gx = (bare ? 34 : 42) * K; gy = (bare ? 34 : 45) * K; const rows = Math.floor((end - top) / gy) + 1;
+    top = (phone ? 30 : 54) + 16 * K; end = H - (phone ? 25 + 16 * K : bare ? 30 + 16 * K : 33 + 21.5 * K); gx = (phone ? 31 : bare ? 34 : 42) * K; gy = (phone ? 31 : bare ? 34 : 45) * K; const rows = Math.floor((end - top) / gy) + 1;
     /* more coins side by side than there are rows: no order can help */
     if (rest.some(q => { const s = q.filter(v => v != null).sort((a, b) => a - b); return s.some((v, i) => s[i + rows] - v < gx); })) return false;
     near = all.map(i => all.map(j => i !== j && rest.some(q => q[i] != null && q[j] != null && Math.abs(q[i] - q[j]) < gx))); const by = near.map(q => all.filter(j => q[j]));
@@ -949,12 +1015,24 @@ function draw() {
   D.c.forEach((c, i) => { const v = view.at(c, day), e = els[i]; e.classList.toggle('gone', v == null); if (v != null) e.style.transform = `translate(${X(view, v).toFixed(1)}px,${Y[i].toFixed(1)}px) scale(var(--k))`; });
   for (const k in VIEW) for (const e of VIEW[k].els) e.hidden = VIEW[k] !== view;
   const t = view.top(day); $('rs-h').textContent = t.h; $('rs-n').textContent = t.big; $('rs-w').textContent = t.word; $('rs-s').innerHTML = t.say; $('rs-date').textContent = t.when; mean.firstChild.textContent = t.mid[1];
-  for (const [v, e] of [...view.marks, [t.mid[0], mean]]) e.style.left = X(view, v) + 'px';
+  for (const [v, e] of [...view.marks, [t.mid[0], mean]]) e.style.left = (e.className === 'rs-tick' ? Math.max(26, Math.min(W - 26, X(view, v))) : X(view, v)) + 'px';
 }
-const play = $('rs-play'), slide = $('rs-day'), stop = () => { clearInterval(run); run = 0; play.textContent = view.play; };
+const play = $('rs-play'), slide = $('rs-day'), says = (on, t) => { play.classList.toggle('is-on', on); play.lastElementChild.textContent = t; }, stop = () => { clearInterval(run); run = 0; says(false, view.play); };
 const step = d => { day = d; slide.value = d; T.hidden = true; draw(); };
-play.onclick = () => { if (run) return stop(); if (day === view.steps) step(0); play.textContent = 'Stop'; run = setInterval(() => { step(day + 1); if (day >= view.steps) stop(); }, view.ms); };
+play.onclick = () => { if (run) return stop(); if (day === view.steps) step(0); says(true, 'Stop'); run = setInterval(() => { step(day + 1); if (day >= view.steps) stop(); }, view.ms); };
 slide.oninput = () => { if (run) stop(); step(+slide.value); };
+/* a finger drawn along the map moves the days as the slider does (2026-12-30: on his phone the coins and the slider
+   were never on one screen); up and down still scrolls the page, and a tap still opens the coin */
+let hand = null, drawn = false;
+F.onpointerdown = e => { drawn = false; if (!e.button) hand = {x: e.clientX, y: e.clientY, day}; };
+/* sideways is ours, up and down is the page's. Not touch-action: after a thrown finger Chrome then loses the next tap */
+F.addEventListener('touchmove', e => { const t = e.touches[0]; if (hand && e.touches.length === 1 && (drawn || Math.abs(t.clientX - hand.x) > Math.max(4, Math.abs(t.clientY - hand.y)))) e.preventDefault(); }, {passive: false});
+addEventListener('pointermove', e => {
+  if (!hand) return; const d = e.clientX - hand.x; if (!drawn && (Math.abs(d) < 10 || Math.abs(d) < Math.abs(e.clientY - hand.y))) return;
+  if (!drawn) { drawn = true; if (run) stop(); } const to = Math.max(0, Math.min(view.steps, hand.day + Math.round(d / (F.clientWidth * .85) * view.steps))); if (to !== day) step(to);
+});
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { hand = null; });
+F.addEventListener('click', e => { if (drawn) { e.preventDefault(); drawn = false; } }, true); F.ondragstart = () => false;
 const both = $('rs-views');
 if (both) both.querySelectorAll('button').forEach(b => { b.onclick = () => { view = VIEW[b.dataset.v]; stop(); slide.max = view.steps; F.classList.add('slow'); step(view.steps); setTimeout(() => F.classList.remove('slow'), 1000); both.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
 addEventListener('resize', draw); draw();

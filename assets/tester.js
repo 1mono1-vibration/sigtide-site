@@ -431,6 +431,7 @@ function remember(t) {
 }
 $('t-form').addEventListener('submit', e => {
   e.preventDefault(); const t = $('t-idea').value.trim(); if (!t) { $('t-idea').focus(); return; }
+  if (/^\W*insert (a |the )?coin\W*$/i.test(t) || /^\s*пусни монета[\s.!]*$/i.test(t)) { $('t-idea').value = ''; $('t-idea').blur(); window.SigTide.egg(); return; }          // not an idea, the site's secret (10_base.js): never sent
   remember(t); const r = read(t, COINS); if (r.cannot) { note(r.cannot); return; }
   if (r.coin) S.coin = r.coin; use(r.rule, r.note); $('t-idea').blur(); top();
 });

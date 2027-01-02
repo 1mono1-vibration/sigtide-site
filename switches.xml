@@ -6,8 +6,22 @@
   <atom:link href="https://sigtide.com/switches.xml" rel="self" type="application/rss+xml"/>
   <description>Each coin that moved IN or OUT under the 10/44 rule in the last 60 days, after every daily close, next to Bitcoin and the average coin over the same days, and a recap of each month. Past test, not real money, after costs. Not financial advice.</description>
   <language>en</language>
-  <lastBuildDate>Fri, 01 Jan 2027 20:24:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 05:59:00 GMT</lastBuildDate>
   <ttl>360</ttl>
+  <item>
+    <title>TRX moved IN at the Jan 1 close</title>
+    <link>https://sigtide.com/coins/trx/</link>
+    <guid isPermaLink="false">sigtide-switch-TRX-2027-01-01-in</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>TRX moved IN at the Jan 1 close ($0.2852). While OUT since Oct 2, 2026, the price moved −15%. Not real money. Not advice.</description>
+  </item>
+  <item>
+    <title>XMR moved IN at the Jan 1 close</title>
+    <link>https://sigtide.com/coins/xmr/</link>
+    <guid isPermaLink="false">sigtide-switch-XMR-2027-01-01-in</guid>
+    <pubDate>Sat, 02 Jan 2027 00:00:00 GMT</pubDate>
+    <description>XMR moved IN at the Jan 1 close ($388.46). While OUT since Nov 14, 2026, the price moved −17%. Not real money. Not advice.</description>
+  </item>
   <item>
     <title>December 2026: the rule −0.6%, Bitcoin −17%, the average coin −11%</title>
     <link>https://sigtide.com/recap/2026-12/</link>
